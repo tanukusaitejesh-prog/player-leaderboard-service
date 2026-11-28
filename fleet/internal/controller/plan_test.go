@@ -216,3 +216,48 @@ func TestReplaceRolloutDoesInterruptMatches(t *testing.T) {
 		t.Fatal("the Replace baseline never deleted an allocated server; the comparison would be meaningless")
 	}
 }
+
+func TestDrainingIdleServersAreReplacedAndAllocatedOnesFinish(t *testing.T) {
+	servers := []serverInfo{
+		{Name: "d-alloc", Current: true, State: gamesv1.StateAllocated, Created: t0, Draining: true},
+		{Name: "d-ready", Current: true, State: gamesv1.StateReady, Created: t0, Draining: true},
+		{Name: "d-creating", Current: true, State: gamesv1.StateCreating, Created: t0, Draining: true},
+		{Name: "ok-ready", Current: true, State: gamesv1.StateReady, Created: t0},
+	}
+	p := planFleet(servers, 4, gamesv1.StrategyMatchSafe, 2)
+	if got := fmt.Sprint(names(p.Delete)); got != "[d-ready d-creating]" {
+		t.Fatalf("deleted %s; idle servers on the draining node should go, the match should stay", got)
+	}
+	if p.Create != 2 {
+		t.Fatalf("created %d, want 2 replacements on other nodes", p.Create)
+	}
+}
+
+// A drain under load: random cordons while servers are allocated and matches end. MatchSafe must
+// never delete an allocated server, and every idle server must leave a cordoned node.
+func TestDrainNeverDeletesAllocatedServers(t *testing.T) {
+	rng := rand.New(rand.NewSource(42))
+	for round := 0; round < 200; round++ {
+		var servers []serverInfo
+		for i := 0; i < 30; i++ {
+			state := []gamesv1.GameServerState{gamesv1.StateCreating, gamesv1.StateReady, gamesv1.StateAllocated}[rng.Intn(3)]
+			servers = append(servers, serverInfo{
+				Name: fmt.Sprintf("s%d", i), Current: rng.Intn(4) > 0, State: state,
+				Created: t0.Add(time.Duration(i) * time.Second), Draining: rng.Intn(3) == 0,
+			})
+		}
+		p := planFleet(servers, 10+rng.Intn(25), gamesv1.StrategyMatchSafe, 3)
+		gone := map[string]bool{}
+		for _, d := range p.Delete {
+			if d.State == gamesv1.StateAllocated {
+				t.Fatalf("round %d: deleted allocated server %s", round, d.Name)
+			}
+			gone[d.Name] = true
+		}
+		for _, s := range servers {
+			if s.Draining && s.State != gamesv1.StateAllocated && !gone[s.Name] {
+				t.Fatalf("round %d: idle server %s left on a cordoned node", round, s.Name)
+			}
+		}
+	}
+}

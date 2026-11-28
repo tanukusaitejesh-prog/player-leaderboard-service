@@ -66,6 +66,12 @@ func (r *GameServerReconciler) Reconcile(ctx context.Context, req ctrl.Request) 
 		})
 	}
 
+	// Record the node as soon as the pod is scheduled, so a server still starting on a node that
+	// gets cordoned is moved off it too.
+	if (state == "" || state == gamesv1.StateCreating) && pod.Spec.NodeName != "" && gs.Status.NodeName != pod.Spec.NodeName && !podReady(&pod) {
+		return r.setStatus(ctx, &gs, func(s *gamesv1.GameServerStatus) { s.NodeName = pod.Spec.NodeName })
+	}
+
 	if (state == "" || state == gamesv1.StateCreating) && podReady(&pod) && pod.Status.PodIP != "" {
 		return r.setStatus(ctx, &gs, func(s *gamesv1.GameServerStatus) {
 			s.State = gamesv1.StateReady
@@ -75,7 +81,10 @@ func (r *GameServerReconciler) Reconcile(ctx context.Context, req ctrl.Request) 
 		})
 	}
 
-	// Mirror the state on the pod. The PDB in deploy/k8s/fleet selects state=allocated.
+	// Mirror the state on the pod, for kubectl and dashboards. Eviction protection does not depend
+	// on it: the PDB in deploy/k8s/fleet covers every game-server pod, because a label written
+	// after the allocation leaves a window in which a drain can evict a server that just got a
+	// match (CI caught exactly that: 1 interrupted match in a 35-match drain).
 	if want := strings.ToLower(string(state)); state != "" && pod.Labels[gamesv1.LabelState] != want {
 		patch := client.MergeFrom(pod.DeepCopy())
 		pod.Labels[gamesv1.LabelState] = want

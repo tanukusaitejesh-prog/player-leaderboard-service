@@ -84,7 +84,13 @@ func (a *Allocator) Allocate(ctx context.Context, fleetName, matchID string) (*A
 		return nil, err
 	}
 
-	candidates := rank(list.Items, controller.TemplateHash(fleet.Spec.Template))
+	// Never hand out a server on a cordoned node: the node is being drained, the operator is about
+	// to move that server off it, and a match started there would hold the drain up.
+	cordoned, err := controller.CordonedNodes(ctx, a.Client)
+	if err != nil {
+		return nil, err
+	}
+	candidates := rank(list.Items, controller.TemplateHash(fleet.Spec.Template), cordoned)
 	limit := a.MaxCandidates
 	if limit <= 0 {
 		limit = 8
@@ -124,8 +130,10 @@ func (a *Allocator) Allocate(ctx context.Context, fleetName, matchID string) (*A
 
 // rank orders Ready servers for allocation: servers on the current build first, then servers on
 // the nodes that already host the most matches ("packed"), so lightly used nodes drain and can be
-// scaled away. Ties are shuffled so concurrent requests don't all fight over the same server.
-func rank(items []gamesv1.GameServer, currentHash string) []gamesv1.GameServer {
+// scaled away. Servers on cordoned nodes are left out. Packing alone would prefer them: the node
+// being drained is usually the busiest. Ties are shuffled so concurrent requests don't all fight
+// over the same server.
+func rank(items []gamesv1.GameServer, currentHash string, cordoned map[string]bool) []gamesv1.GameServer {
 	perNode := map[string]int{}
 	var ready []gamesv1.GameServer
 	for _, gs := range items {
@@ -136,7 +144,9 @@ func rank(items []gamesv1.GameServer, currentHash string) []gamesv1.GameServer {
 		case gamesv1.StateAllocated:
 			perNode[gs.Status.NodeName]++
 		case gamesv1.StateReady:
-			ready = append(ready, gs)
+			if !cordoned[gs.Status.NodeName] {
+				ready = append(ready, gs)
+			}
 		}
 	}
 	rand.Shuffle(len(ready), func(i, j int) { ready[i], ready[j] = ready[j], ready[i] })

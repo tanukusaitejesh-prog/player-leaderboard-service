@@ -37,6 +37,29 @@ subjects:
     name: fleet-operator
     namespace: leaderboard
 ---
+# Cordoned nodes are cluster-scoped, so reading them needs a ClusterRole.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: fleet-operator-nodes
+rules:
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: fleet-operator-nodes
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: fleet-operator-nodes
+subjects:
+  - kind: ServiceAccount
+    name: fleet-operator
+    namespace: leaderboard
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -101,15 +124,20 @@ spec:
       port: 8090
       targetPort: allocator
 ---
-# An allocated game server is hosting a match. Evicting it (kubectl drain, a node upgrade, the
-# cluster autoscaler) would end that match, so allocated pods can't be evicted at all. A drain
-# waits until the match ends and the server exits on its own.
+# No game server is ever evicted (kubectl drain, node upgrades, the cluster autoscaler). The
+# operator moves idle servers off a cordoned node itself, with a delete that loses to a concurrent
+# allocation, and an allocated server leaves when its match ends and it exits.
+#
+# An earlier version protected only pods labelled state=allocated. The label is written just after
+# the allocation, and a drain in CI evicted one server inside that gap: 1 interrupted match out of
+# 35 on the node. Covering every game-server pod closes the gap instead of narrowing it.
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: allocated-gameservers
+  name: gameservers
 spec:
   maxUnavailable: 0
   selector:
-    matchLabels:
-      games.tejesh.dev/state: allocated
+    matchExpressions:
+      - key: games.tejesh.dev/fleet
+        operator: Exists
