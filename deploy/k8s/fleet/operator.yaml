@@ -1,0 +1,115 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: fleet-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: fleet-operator
+rules:
+  - apiGroups: [games.tejesh.dev]
+    resources: [fleets, gameservers]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [games.tejesh.dev]
+    resources: [fleets/status, gameservers/status]
+    verbs: [get, update, patch]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [events]
+    verbs: [create, patch]
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    verbs: [get, list, watch, create, update, patch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: fleet-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: fleet-operator
+subjects:
+  - kind: ServiceAccount
+    name: fleet-operator
+    namespace: leaderboard
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fleet-operator
+  labels:
+    app.kubernetes.io/name: fleet-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fleet-operator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fleet-operator
+    spec:
+      serviceAccountName: fleet-operator
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: operator
+          image: fleet:kind
+          imagePullPolicy: IfNotPresent
+          command: ["/usr/local/bin/operator"]
+          args: ["--zap-encoder=json"]
+          env:
+            - name: WATCH_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          ports:
+            - { name: allocator, containerPort: 8090 }
+            - { name: metrics, containerPort: 8080 }
+            - { name: probes, containerPort: 8081 }
+          readinessProbe:
+            httpGet: { path: /readyz, port: probes }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: probes }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fleet-allocator
+spec:
+  selector:
+    app.kubernetes.io/name: fleet-operator
+  ports:
+    - name: http
+      port: 8090
+      targetPort: allocator
+---
+# An allocated game server is hosting a match. Evicting it (kubectl drain, a node upgrade, the
+# cluster autoscaler) would end that match, so allocated pods can't be evicted at all. A drain
+# waits until the match ends and the server exits on its own.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: allocated-gameservers
+spec:
+  maxUnavailable: 0
+  selector:
+    matchLabels:
+      games.tejesh.dev/state: allocated

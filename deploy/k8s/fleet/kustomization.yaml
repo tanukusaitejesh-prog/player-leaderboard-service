@@ -1,0 +1,17 @@
+# The fleet operator, its allocation API, the arena Fleet and the player bots.
+# Apply crds.yaml first (kubectl apply --server-side -f deploy/k8s/fleet/crds.yaml) so the Fleet
+# kind exists when this is applied.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: leaderboard
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: player-leaderboard
+    includeSelectors: false
+
+resources:
+  - operator.yaml
+  - fleet-arena.yaml
+  - bots.yaml

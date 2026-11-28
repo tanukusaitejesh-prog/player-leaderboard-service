@@ -1,0 +1,28 @@
+# The kind cluster with the whole gameplay stack: the API (players, matchmaking, ratings,
+# leaderboards), its data stores, the fleet operator, the arena Fleet and the bots.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../kind
+  - ../../fleet
+
+patches:
+  # Control plane and load generator stay on the data node, so draining an app node only
+  # affects API pods and game servers.
+  - target:
+      kind: Deployment
+      name: "fleet-operator|bots"
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          leaderboard.dev/tier: data
+  - target:
+      kind: Fleet
+      name: arena
+    patch: |-
+      - op: add
+        path: /spec/template/spec/template/spec/nodeSelector
+        value:
+          leaderboard.dev/tier: app
