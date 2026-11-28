@@ -1,0 +1,52 @@
+# The pool of 2v2 game servers the matchmaker allocates from. Changing anything under
+# spec.template (for example BUILD) rolls out a new server build.
+apiVersion: games.tejesh.dev/v1alpha1
+kind: Fleet
+metadata:
+  name: arena
+spec:
+  strategy: MatchSafe
+  maxSurge: 6
+  scaling:
+    bufferSize: 8
+    minReplicas: 10
+    maxReplicas: 90
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gameserver
+    spec:
+      port: 7654
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: gameserver
+        spec:
+          terminationGracePeriodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: gameserver
+              image: fleet:kind
+              imagePullPolicy: IfNotPresent
+              command: ["/usr/local/bin/gameserver"]
+              env:
+                - { name: BUILD, value: "v1" }
+                - { name: MATCH_API, value: "http://leaderboard-api:8080" }
+                - { name: MATCH_MIN_SECONDS, value: "30" }
+                - { name: MATCH_MAX_SECONDS, value: "60" }
+              ports:
+                - { name: control, containerPort: 7654 }
+              readinessProbe:
+                httpGet: { path: /healthz, port: control }
+                periodSeconds: 2
+              resources:
+                requests: { cpu: 10m, memory: 16Mi }
+                limits: { memory: 64Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]

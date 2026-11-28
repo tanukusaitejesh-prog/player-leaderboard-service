@@ -90,6 +90,27 @@ NodePort, waits 20 s, applies the disruption, and records every non-2xx or faile
 | `rolling-update-naive` | same rolling update, no preStop and immediate shutdown | recorded only |
 | `hpa-scale-out` | 400 req/s for 4 minutes, replicas sampled every 10 s | recorded only |
 
+Results from [CD run 46157475530](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/runs/46157475530)
+(2026-11-28):
+
+| Experiment | Requests | Failed | p99 |
+|---|---:|---:|---:|
+| `rolling-update` | 30,001 | 0 | 49.5 ms |
+| `pod-kill` | 12,001 | 0 | 10.9 ms |
+| `node-drain` | 24,001 | 0 | 10.7 ms |
+| `rolling-update-naive` | 30,001 | 0 | 53.2 ms |
+| `hpa-scale-out` (400 req/s) | 94,662 | 0 | 846 ms (overloaded runner; HPA went from 5 to 6 pods) |
+
+The naive comparison also dropped nothing here. On kind, kube-proxy removes endpoints within
+milliseconds on a single machine, so the window the preStop delay covers barely exists. On a real
+multi-node cluster with more nodes and slower propagation it is wider. The hardening stays,
+but this run does not show a measured difference, and I don't claim one.
+
+The first CD run also found a real bug: the Deployment manifest set `replicas: 3` while the HPA
+owned that field, so re-applying the manifest conflicted with the autoscaler (server-side apply)
+or would have silently scaled it back (client-side apply). The fix removed `replicas` from the
+manifest.
+
 The latest numbers are in the workflow run summary and on the
 [`results/k8s`](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/tree/results/k8s) branch. Everything shares one 4-vCPU runner (the cluster,
 all dependencies and k6), so treat latency as a floor, not a production claim.
