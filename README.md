@@ -1,8 +1,11 @@
 # Player Session & Leaderboard Microservice
 
 [![CI](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/ci.yml/badge.svg)](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/ci.yml)
+[![CD](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/cd.yml/badge.svg)](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/cd.yml)
 
 A Java 25 / Spring Boot microservice for player sessions and a real-time leaderboard. PostgreSQL is the source of truth, score events reach Kafka through a transactional outbox, and an idempotent consumer maintains a Redis sorted-set read model, so reads never touch the database. It comes with Testcontainers integration tests, a coverage gate in CI, Prometheus metrics, a Grafana dashboard, OpenTelemetry traces in Jaeger, and k6 load tests.
+
+It also deploys to Kubernetes. On every push a CD pipeline builds the image, creates a four-node cluster on the runner, deploys three replicas, and then runs a rolling update, a forced pod kill, a node drain and an HPA scale-out under constant traffic. A rolling update or node drain that drops even one request fails the build. See [docs/KUBERNETES.md](docs/KUBERNETES.md).
 
 ```mermaid
 flowchart LR
@@ -109,6 +112,18 @@ One `POST /scores` is one trace: HTTP request → `score.persist` → `outbox.pu
 
 Custom metrics are `leaderboard.scores.submitted`, `leaderboard.read.duration`, `outbox.pending`, `outbox.publish.failures`, `leaderboard.consumer.processed` and `leaderboard.consumer.deadlettered`. Logs include trace and span ids, and they're JSON under the `docker` profile.
 
+## Kubernetes
+
+```bash
+docker build -t player-leaderboard-service:kind .
+kind create cluster --name leaderboard --config deploy/kind/cluster.yaml
+kind load docker-image player-leaderboard-service:kind --name leaderboard
+kubectl apply --server-side -k deploy/k8s/overlays/kind
+SKIP_UP=1 BASE_URL=http://localhost:30080 ./scripts/smoke.sh
+```
+
+Probes, graceful shutdown, the PodDisruptionBudget, the HPA and the resilience experiments are explained in [docs/KUBERNETES.md](docs/KUBERNETES.md).
+
 ## Load test
 
 ```bash
@@ -126,4 +141,4 @@ The [Evidence workflow](.github/workflows/evidence.yml) does this on a GitHub ru
 - Add a retention job for published outbox rows.
 - Build a tool to replay `score-events.DLT`.
 - Key Kafka by `playerId` if one game gets hot, which `ZADD GT` makes safe.
-- Add a Kubernetes manifest set with the existing health probes.
+- Run the Kubernetes experiments against a managed cluster (EKS or GKE) with replicated data stores.

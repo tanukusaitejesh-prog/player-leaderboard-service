@@ -1,0 +1,19 @@
+# One control plane, one node for the stateful dependencies, two nodes for the API.
+# Create with: kind create cluster --name leaderboard --config deploy/kind/cluster.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 30080
+        protocol: TCP
+  - role: worker
+    labels:
+      leaderboard.dev/tier: data
+  - role: worker
+    labels:
+      leaderboard.dev/tier: app
+  - role: worker
+    labels:
+      leaderboard.dev/tier: app
