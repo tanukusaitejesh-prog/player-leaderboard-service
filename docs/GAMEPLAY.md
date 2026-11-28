@@ -42,7 +42,7 @@ flowchart LR
 | `Fleet` CRD + controller | `fleet/internal/controller/fleet_controller.go`, `plan.go` | Keeps `allocated + buffer` servers (clamped to min/max). Under **MatchSafe**, a rollout replaces only idle servers, after their replacements are up, and an allocated server keeps its slot until its match ends. |
 | Allocator | `fleet/internal/allocator` | Allocation is a compare-and-swap on the GameServer's `resourceVersion`. Two matchmakers, or a matchmaker and a scale-down, can never get the same server. It prefers the current build and packs nodes. |
 | Allocation lease | `fleet/cmd/gameserver` | An allocated server with no match after 30 s exits, so a matchmaker that crashes mid-handshake can't leak capacity. |
-| PodDisruptionBudget | `deploy/k8s/fleet/operator.yaml` | Pods labelled `state=allocated` can't be evicted, so a drain waits for their matches to end. |
+| PodDisruptionBudget + drain handling | `deploy/k8s/fleet/operator.yaml`, `plan.go` | No game-server pod can be evicted. When a node is cordoned, the operator deletes its idle servers (guarded by `resourceVersion`) and replaces them elsewhere. Allocated servers finish their match, and the allocator never picks a server on a cordoned node. |
 | Matcher | `src/main/java/.../matchmaking/MatchFormer.java` | A rating window that widens with wait time. Both players must accept each other, and teams are balanced by snake draft. One matcher per region across all replicas (`pg_try_advisory_xact_lock`). |
 | Allocation worker | `MatchAllocationWorker.java` | Claims formed matches with `FOR UPDATE SKIP LOCKED` and retries with exponential backoff when the fleet is empty. A match fails only after 150 attempts. |
 | Ratings | `Elo.java`, `MatchService.complete` | Team Elo, updated in one transaction. Rating rows are locked in id order to avoid deadlocks. Result reports are idempotent. |
@@ -56,6 +56,12 @@ flowchart LR
   read. The loser gets a conflict and moves to the next candidate (`fleet_allocation_conflicts_total`).
 - **Creating servers twice.** The Fleet controller plans from the API server directly
   (`mgr.GetAPIReader()`), not from the informer cache, which can lag behind its own creates.
+- **Draining a node while matches are being allocated on it.** CI found this one. The first
+  version protected only pods labelled `state=allocated`, but that label is written just after
+  the allocation. One run evicted a server inside that gap and interrupted 1 of the 35 matches on
+  the node. Allocation packing made it worse, because the node being drained is usually the
+  busiest. Now the PodDisruptionBudget covers every game server, the operator moves idle servers
+  off cordoned nodes itself, and the allocator skips cordoned nodes.
 - **Two "find match" clicks.** A partial unique index (`player_id WHERE status = 'SEARCHING'`)
   lets a player hold one searching ticket.
 - **Two replicas matching the same queue.** A transaction-scoped advisory lock per region.

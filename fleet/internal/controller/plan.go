@@ -15,6 +15,9 @@ type serverInfo struct {
 	Current         bool // built from the Fleet's current template
 	State           gamesv1.GameServerState
 	Created         time.Time
+	// Draining means the server's node is cordoned (kubectl drain, a node upgrade). Idle draining
+	// servers are deleted and replaced elsewhere; allocated ones finish their match first.
+	Draining bool
 }
 
 // fleetPlan is what one reconcile should do. Deletions carry the resourceVersion that was seen, so
@@ -70,9 +73,18 @@ func planFleet(servers []serverInfo, desired int, strategy gamesv1.FleetStrategy
 		return out
 	}
 
+	// 0. Idle servers on a cordoned node move off it. The PodDisruptionBudget stops kubectl drain
+	//    from evicting any game server, so this delete (guarded by resourceVersion, which loses to
+	//    a concurrent allocation) is the only way a server leaves a draining node while idle.
+	for _, s := range servers {
+		if s.Draining && s.State != gamesv1.StateAllocated {
+			del(s)
+		}
+	}
+
 	// 1. An outdated server that isn't ready yet is never worth waiting for.
 	for _, s := range servers {
-		if !s.Current && s.State == gamesv1.StateCreating {
+		if !deleted[s.Name] && !s.Current && s.State == gamesv1.StateCreating {
 			del(s)
 		}
 	}

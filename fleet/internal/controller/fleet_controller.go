@@ -7,13 +7,16 @@ import (
 	"hash/fnv"
 	"time"
 
+	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
+	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/log"
+	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
 	gamesv1 "github.com/tanukusaitejesh-prog/player-leaderboard-service/fleet/api/v1alpha1"
 )
@@ -53,6 +56,11 @@ func (r *FleetReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl
 		return ctrl.Result{}, err
 	}
 
+	cordoned, err := CordonedNodes(ctx, r.Client)
+	if err != nil {
+		return ctrl.Result{}, err
+	}
+
 	var infos []serverInfo
 	status := gamesv1.FleetStatus{ObservedGeneration: fleet.Generation, CurrentHash: hash}
 	for i := range list.Items {
@@ -71,6 +79,7 @@ func (r *FleetReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl
 		infos = append(infos, serverInfo{
 			Name: gs.Name, ResourceVersion: gs.ResourceVersion, Current: current,
 			State: state, Created: gs.CreationTimestamp.Time,
+			Draining: gs.Status.NodeName != "" && cordoned[gs.Status.NodeName],
 		})
 		status.Replicas++
 		switch state {
@@ -150,10 +159,40 @@ func (r *FleetReconciler) newGameServer(fleet *gamesv1.Fleet, hash string) *game
 	return gs
 }
 
-// SetupWithManager registers the controller.
+// CordonedNodes returns the nodes marked unschedulable, which is the first thing kubectl drain
+// (and every managed node upgrade) does.
+func CordonedNodes(ctx context.Context, c client.Reader) (map[string]bool, error) {
+	var nodes corev1.NodeList
+	if err := c.List(ctx, &nodes); err != nil {
+		return nil, err
+	}
+	out := map[string]bool{}
+	for _, n := range nodes.Items {
+		if n.Spec.Unschedulable {
+			out[n.Name] = true
+		}
+	}
+	return out, nil
+}
+
+// SetupWithManager registers the controller. Node changes requeue every Fleet, so a cordon is
+// acted on within one reconcile instead of at the next periodic resync.
 func (r *FleetReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
 		For(&gamesv1.Fleet{}).
 		Owns(&gamesv1.GameServer{}).
+		Watches(&corev1.Node{}, handler.EnqueueRequestsFromMapFunc(r.allFleets)).
 		Complete(r)
+}
+
+func (r *FleetReconciler) allFleets(ctx context.Context, _ client.Object) []reconcile.Request {
+	var fleets gamesv1.FleetList
+	if err := r.List(ctx, &fleets); err != nil {
+		return nil
+	}
+	reqs := make([]reconcile.Request, 0, len(fleets.Items))
+	for _, f := range fleets.Items {
+		reqs = append(reqs, reconcile.Request{NamespacedName: client.ObjectKeyFromObject(&f)})
+	}
+	return reqs
 }
