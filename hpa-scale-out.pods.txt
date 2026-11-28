@@ -1,0 +1,10 @@
+NAME                               READY   STATUS        RESTARTS   AGE     IP            NODE                  NOMINATED NODE   READINESS GATES
+kafka-0                            1/1     Running       0          18m     10.244.1.6    leaderboard-worker    <none>           <none>
+leaderboard-api-65d684996c-nmpbf   1/1     Terminating   0          5m22s   10.244.3.9    leaderboard-worker2   <none>           <none>
+leaderboard-api-664844d8bd-9tztp   1/1     Running       0          42s     10.244.2.11   leaderboard-worker3   <none>           <none>
+leaderboard-api-664844d8bd-ffw6j   1/1     Running       0          21s     10.244.2.12   leaderboard-worker3   <none>           <none>
+leaderboard-api-664844d8bd-hs8jk   1/1     Running       0          11s     10.244.3.14   leaderboard-worker2   <none>           <none>
+leaderboard-api-664844d8bd-wcbns   1/1     Running       0          32s     10.244.3.13   leaderboard-worker2   <none>           <none>
+postgres-0                         1/1     Running       0          18m     10.244.1.5    leaderboard-worker    <none>           <none>
+redis-5689f6f6d7-tmf65             1/1     Running       0          18m     10.244.1.4    leaderboard-worker    <none>           <none>
+api replicas at start: 4

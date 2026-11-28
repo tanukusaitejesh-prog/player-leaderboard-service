@@ -1,0 +1,70 @@
+t=0s
+leaderboard-api   Deployment/leaderboard-api   cpu: 22%/70%   3     6     4     18m
+replicas 4
+t=10s
+leaderboard-api   Deployment/leaderboard-api   cpu: 95%/70%   3     6     4     18m
+replicas 4
+t=20s
+leaderboard-api   Deployment/leaderboard-api   cpu: 95%/70%   3     6     4     18m
+replicas 4
+t=30s
+leaderboard-api   Deployment/leaderboard-api   cpu: 264%/70%   3     6     4     18m
+replicas 4
+t=41s
+leaderboard-api   Deployment/leaderboard-api   cpu: 153%/70%   3     6     6     19m
+replicas 4
+t=51s
+leaderboard-api   Deployment/leaderboard-api   cpu: 153%/70%   3     6     6     19m
+replicas 6
+t=61s
+leaderboard-api   Deployment/leaderboard-api   cpu: 140%/70%   3     6     6     19m
+replicas 6
+t=71s
+leaderboard-api   Deployment/leaderboard-api   cpu: 137%/70%   3     6     6     19m
+replicas 6
+t=81s
+leaderboard-api   Deployment/leaderboard-api   cpu: 137%/70%   3     6     6     19m
+replicas 6
+t=91s
+leaderboard-api   Deployment/leaderboard-api   cpu: 94%/70%   3     6     6     19m
+replicas 6
+t=102s
+leaderboard-api   Deployment/leaderboard-api   cpu: 71%/70%   3     6     6     20m
+replicas 6
+t=112s
+leaderboard-api   Deployment/leaderboard-api   cpu: 71%/70%   3     6     6     20m
+replicas 6
+t=122s
+leaderboard-api   Deployment/leaderboard-api   cpu: 71%/70%   3     6     6     20m
+replicas 6
+t=132s
+leaderboard-api   Deployment/leaderboard-api   cpu: 60%/70%   3     6     6     20m
+replicas 6
+t=142s
+leaderboard-api   Deployment/leaderboard-api   cpu: 60%/70%   3     6     6     20m
+replicas 6
+t=152s
+leaderboard-api   Deployment/leaderboard-api   cpu: 63%/70%   3     6     6     20m
+replicas 6
+t=162s
+leaderboard-api   Deployment/leaderboard-api   cpu: 63%/70%   3     6     6     21m
+replicas 6
+t=172s
+leaderboard-api   Deployment/leaderboard-api   cpu: 63%/70%   3     6     6     21m
+replicas 6
+t=182s
+leaderboard-api   Deployment/leaderboard-api   cpu: 53%/70%   3     6     6     21m
+replicas 6
+t=192s
+leaderboard-api   Deployment/leaderboard-api   cpu: 41%/70%   3     6     6     21m
+replicas 6
+t=203s
+leaderboard-api   Deployment/leaderboard-api   cpu: 45%/70%   3     6     6     21m
+replicas 6
+t=213s
+leaderboard-api   Deployment/leaderboard-api   cpu: 45%/70%   3     6     6     21m
+replicas 6
+t=223s
+leaderboard-api   Deployment/leaderboard-api   cpu: 38%/70%   3     6     6     22m
+replicas 6
+[hpa-scale-out] disruption finished in 233s

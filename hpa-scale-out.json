@@ -1,0 +1,18 @@
+{
+  "label": "hpa-scale-out",
+  "targetRatePerSecond": 400,
+  "duration": "240s",
+  "requests": 95973,
+  "failed": 0,
+  "failedPercent": 0,
+  "connectionErrors": 0,
+  "serverErrors": 0,
+  "otherErrors": 0,
+  "droppedIterations": 27,
+  "latencyMs": {
+    "p50": 0.98,
+    "p95": 11.67,
+    "p99": 47.16,
+    "max": 2239.85
+  }
+}

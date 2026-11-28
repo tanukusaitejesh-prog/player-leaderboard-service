@@ -1,0 +1,7 @@
+node/leaderboard-worker3 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-dqbk5, kube-system/kube-proxy-44628
+evicting pod leaderboard/leaderboard-api-6d77c859c6-wcvrb
+pod/leaderboard-api-6d77c859c6-wcvrb evicted
+node/leaderboard-worker3 drained
+deployment "leaderboard-api" successfully rolled out
+[node-drain] disruption finished in 12s

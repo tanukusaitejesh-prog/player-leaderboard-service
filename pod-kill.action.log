@@ -1,0 +1,5 @@
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "leaderboard-api-6d77c859c6-xcqbv" force deleted
+Waiting for deployment "leaderboard-api" rollout to finish: 2 of 3 updated replicas are available...
+deployment "leaderboard-api" successfully rolled out
+[pod-kill] disruption finished in 10s

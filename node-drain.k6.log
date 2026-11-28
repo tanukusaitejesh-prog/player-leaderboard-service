@@ -1,0 +1,19 @@
+time="2026-11-28T20:15:04Z" level=info msg=LOAD_STARTED source=console
+{
+  "label": "node-drain",
+  "targetRatePerSecond": 100,
+  "duration": "240s",
+  "requests": 24000,
+  "failed": 0,
+  "failedPercent": 0,
+  "connectionErrors": 0,
+  "serverErrors": 0,
+  "otherErrors": 0,
+  "droppedIterations": 0,
+  "latencyMs": {
+    "p50": 0.85,
+    "p95": 3.45,
+    "p99": 6.45,
+    "max": 398.51
+  }
+}

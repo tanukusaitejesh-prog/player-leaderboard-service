@@ -1,0 +1,77 @@
+TIME                   REASON                  OBJECT                             MESSAGE
+2026-11-28T20:20:00Z   Pulled                         leaderboard-api-65d684996c-nmpbf   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:20:00Z   SuccessfulCreate               leaderboard-api-65d684996c         Created pod: leaderboard-api-65d684996c-nmpbf
+2026-11-28T20:20:00Z   ScalingReplicaSet              leaderboard-api                    Scaled up replica set leaderboard-api-65d684996c from 0 to 1
+2026-11-28T20:20:00Z   Created                        leaderboard-api-65d684996c-nmpbf   Created container: wait-for-dependencies
+2026-11-28T20:20:00Z   Started                        leaderboard-api-65d684996c-nmpbf   Started container wait-for-dependencies
+2026-11-28T20:20:00Z   Pulled                         leaderboard-api-65d684996c-nmpbf   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:20:00Z   Created                        leaderboard-api-65d684996c-nmpbf   Created container: app
+2026-11-28T20:20:00Z   Scheduled                      leaderboard-api-65d684996c-nmpbf   Successfully assigned leaderboard/leaderboard-api-65d684996c-nmpbf to leaderboard-worker2
+2026-11-28T20:20:01Z   Started                        leaderboard-api-65d684996c-nmpbf   Started container app
+2026-11-28T20:20:05Z   Unhealthy                      leaderboard-api-65d684996c-nmpbf   Startup probe failed: Get "http://10.244.3.9:8080/actuator/health/liveness": dial tcp 10.244.3.9:8080: connect: connection refused
+2026-11-28T20:20:09Z   Scheduled                      leaderboard-api-5cc5c6cc5f-mxl5v   Successfully assigned leaderboard/leaderboard-api-5cc5c6cc5f-mxl5v to leaderboard-worker2
+2026-11-28T20:20:09Z   SuccessfulCreate               leaderboard-api-5cc5c6cc5f         Created pod: leaderboard-api-5cc5c6cc5f-779d4
+2026-11-28T20:20:09Z   ScalingReplicaSet              leaderboard-api                    Scaled up replica set leaderboard-api-5cc5c6cc5f from 3 to 5
+2026-11-28T20:20:09Z   SuccessfulRescale              leaderboard-api                    New size: 5; reason: cpu resource utilization (percentage of request) above target
+2026-11-28T20:20:09Z   Scheduled                      leaderboard-api-5cc5c6cc5f-779d4   Successfully assigned leaderboard/leaderboard-api-5cc5c6cc5f-779d4 to leaderboard-worker3
+2026-11-28T20:20:09Z   SuccessfulCreate               leaderboard-api-5cc5c6cc5f         Created pod: leaderboard-api-5cc5c6cc5f-mxl5v
+2026-11-28T20:20:10Z   Started                        leaderboard-api-5cc5c6cc5f-779d4   Started container app
+2026-11-28T20:20:10Z   SuccessfulDelete               leaderboard-api-5cc5c6cc5f         Deleted pod: leaderboard-api-5cc5c6cc5f-mxl5v
+2026-11-28T20:20:10Z   Scheduled                      leaderboard-api-65d684996c-dxzxj   Successfully assigned leaderboard/leaderboard-api-65d684996c-dxzxj to leaderboard-worker2
+2026-11-28T20:20:10Z   Started                        leaderboard-api-5cc5c6cc5f-mxl5v   Started container wait-for-dependencies
+2026-11-28T20:20:10Z   ScalingReplicaSet              leaderboard-api                    Scaled down replica set leaderboard-api-5cc5c6cc5f from 5 to 4
+2026-11-28T20:20:10Z   SuccessfulCreate               leaderboard-api-65d684996c         Created pod: leaderboard-api-65d684996c-dxzxj
+2026-11-28T20:20:10Z   Pulled                         leaderboard-api-5cc5c6cc5f-mxl5v   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:20:10Z   Created                        leaderboard-api-5cc5c6cc5f-mxl5v   Created container: wait-for-dependencies
+2026-11-28T20:20:10Z   Created                        leaderboard-api-5cc5c6cc5f-779d4   Created container: app
+2026-11-28T20:20:10Z   Pulled                         leaderboard-api-5cc5c6cc5f-779d4   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:20:10Z   Started                        leaderboard-api-5cc5c6cc5f-779d4   Started container wait-for-dependencies
+2026-11-28T20:20:10Z   Created                        leaderboard-api-5cc5c6cc5f-779d4   Created container: wait-for-dependencies
+2026-11-28T20:20:10Z   Pulled                         leaderboard-api-5cc5c6cc5f-779d4   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:20:11Z   Started                        leaderboard-api-65d684996c-dxzxj   Started container wait-for-dependencies
+2026-11-28T20:20:11Z   Created                        leaderboard-api-65d684996c-dxzxj   Created container: wait-for-dependencies
+2026-11-28T20:20:11Z   Pulled                         leaderboard-api-65d684996c-dxzxj   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:20:11Z   Pulled                         leaderboard-api-65d684996c-dxzxj   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:20:12Z   Started                        leaderboard-api-65d684996c-dxzxj   Started container app
+2026-11-28T20:20:12Z   Created                        leaderboard-api-65d684996c-dxzxj   Created container: app
+2026-11-28T20:20:24Z   Unhealthy                      leaderboard-api-5cc5c6cc5f-779d4   Startup probe failed: Get "http://10.244.2.8:8080/actuator/health/liveness": dial tcp 10.244.2.8:8080: connect: connection refused
+2026-11-28T20:20:26Z   Unhealthy                      leaderboard-api-65d684996c-dxzxj   Startup probe failed: Get "http://10.244.3.11:8080/actuator/health/liveness": dial tcp 10.244.3.11:8080: connect: connection refused
+2026-11-28T20:20:31Z   Pulled                         leaderboard-api-65d684996c-8gpjd   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:20:31Z   SuccessfulCreate               leaderboard-api-65d684996c         Created pod: leaderboard-api-65d684996c-8gpjd
+2026-11-28T20:20:31Z   Scheduled                      leaderboard-api-65d684996c-8gpjd   Successfully assigned leaderboard/leaderboard-api-65d684996c-8gpjd to leaderboard-worker3
+2026-11-28T20:20:31Z   Created                        leaderboard-api-65d684996c-8gpjd   Created container: wait-for-dependencies
+2026-11-28T20:20:31Z   Killing                        leaderboard-api-5cc5c6cc5f-779d4   Stopping container app
+2026-11-28T20:20:31Z   Started                        leaderboard-api-65d684996c-8gpjd   Started container wait-for-dependencies
+2026-11-28T20:20:31Z   SuccessfulDelete               leaderboard-api-5cc5c6cc5f         Deleted pod: leaderboard-api-5cc5c6cc5f-779d4
+2026-11-28T20:20:32Z   Pulled                         leaderboard-api-65d684996c-8gpjd   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:20:32Z   Created                        leaderboard-api-65d684996c-8gpjd   Created container: app
+2026-11-28T20:20:32Z   Started                        leaderboard-api-65d684996c-8gpjd   Started container app
+2026-11-28T20:20:36Z   Unhealthy                      leaderboard-api-65d684996c-8gpjd   Startup probe failed: Get "http://10.244.2.9:8080/actuator/health/liveness": dial tcp 10.244.2.9:8080: connect: connection refused
+2026-11-28T20:20:41Z   Killing                        leaderboard-api-5cc5c6cc5f-vr9hc   Stopping container app
+2026-11-28T20:20:41Z   SuccessfulCreate               leaderboard-api-65d684996c         Created pod: leaderboard-api-65d684996c-8k2t6
+2026-11-28T20:20:41Z   SuccessfulDelete               leaderboard-api-5cc5c6cc5f         Deleted pod: leaderboard-api-5cc5c6cc5f-vr9hc
+2026-11-28T20:20:42Z   Created                        leaderboard-api-65d684996c-8k2t6   Created container: wait-for-dependencies
+2026-11-28T20:20:42Z   Started                        leaderboard-api-65d684996c-8k2t6   Started container wait-for-dependencies
+2026-11-28T20:20:42Z   Pulled                         leaderboard-api-65d684996c-8k2t6   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:20:42Z   Scheduled                      leaderboard-api-65d684996c-8k2t6   Successfully assigned leaderboard/leaderboard-api-65d684996c-8k2t6 to leaderboard-worker2
+2026-11-28T20:20:43Z   Started                        leaderboard-api-65d684996c-8k2t6   Started container app
+2026-11-28T20:20:43Z   Created                        leaderboard-api-65d684996c-8k2t6   Created container: app
+2026-11-28T20:20:43Z   Pulled                         leaderboard-api-65d684996c-8k2t6   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:20:52Z   Unhealthy                      leaderboard-api-65d684996c-8k2t6   Startup probe failed: Get "http://10.244.3.12:8080/actuator/health/liveness": dial tcp 10.244.3.12:8080: connect: connection refused
+2026-11-28T20:20:57Z   Scheduled                      leaderboard-api-65d684996c-b7cjn   Successfully assigned leaderboard/leaderboard-api-65d684996c-b7cjn to leaderboard-worker3
+2026-11-28T20:20:57Z   Killing                        leaderboard-api-5cc5c6cc5f-2clmv   Stopping container app
+2026-11-28T20:20:57Z   SuccessfulDelete               leaderboard-api-5cc5c6cc5f         Deleted pod: leaderboard-api-5cc5c6cc5f-2clmv
+2026-11-28T20:20:57Z   SuccessfulCreate               leaderboard-api-65d684996c         Created pod: leaderboard-api-65d684996c-b7cjn
+2026-11-28T20:20:58Z   Started                        leaderboard-api-65d684996c-b7cjn   Started container wait-for-dependencies
+2026-11-28T20:20:58Z   Pulled                         leaderboard-api-65d684996c-b7cjn   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:20:58Z   Created                        leaderboard-api-65d684996c-b7cjn   Created container: wait-for-dependencies
+2026-11-28T20:20:58Z   Pulled                         leaderboard-api-65d684996c-b7cjn   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:20:58Z   Created                        leaderboard-api-65d684996c-b7cjn   Created container: app
+2026-11-28T20:20:58Z   Started                        leaderboard-api-65d684996c-b7cjn   Started container app
+2026-11-28T20:21:02Z   Unhealthy                      leaderboard-api-65d684996c-b7cjn   Startup probe failed: Get "http://10.244.2.10:8080/actuator/health/liveness": dial tcp 10.244.2.10:8080: connect: connection refused
+2026-11-28T20:21:08Z   SuccessfulDelete               leaderboard-api-5cc5c6cc5f         Deleted pod: leaderboard-api-5cc5c6cc5f-cp7rj
+2026-11-28T20:21:08Z   Killing                        leaderboard-api-5cc5c6cc5f-cp7rj   Stopping container app
+2026-11-28T20:23:54Z   SuccessfulRescale              leaderboard-api                    New size: 4; reason: All metrics below target
+2026-11-28T20:23:54Z   ScalingReplicaSet              leaderboard-api                    (combined from similar events): Scaled down replica set leaderboard-api-65d684996c from 5 to 4
+2026-11-28T20:23:54Z   Killing                        leaderboard-api-65d684996c-8k2t6   Stopping container app
+2026-11-28T20:23:54Z   SuccessfulDelete               leaderboard-api-65d684996c         Deleted pod: leaderboard-api-65d684996c-8k2t6

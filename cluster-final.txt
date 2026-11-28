@@ -1,0 +1,35 @@
+NAME                                   READY   STATUS    RESTARTS   AGE     IP            NODE                  NOMINATED NODE   READINESS GATES
+pod/kafka-0                            1/1     Running   0          22m     10.244.1.6    leaderboard-worker    <none>           <none>
+pod/leaderboard-api-664844d8bd-9tztp   1/1     Running   0          4m46s   10.244.2.11   leaderboard-worker3   <none>           <none>
+pod/leaderboard-api-664844d8bd-bf2v9   1/1     Running   0          3m32s   10.244.2.13   leaderboard-worker3   <none>           <none>
+pod/leaderboard-api-664844d8bd-ffw6j   1/1     Running   0          4m25s   10.244.2.12   leaderboard-worker3   <none>           <none>
+pod/leaderboard-api-664844d8bd-hs8jk   1/1     Running   0          4m15s   10.244.3.14   leaderboard-worker2   <none>           <none>
+pod/leaderboard-api-664844d8bd-wcbns   1/1     Running   0          4m36s   10.244.3.13   leaderboard-worker2   <none>           <none>
+pod/leaderboard-api-664844d8bd-xzgf4   1/1     Running   0          3m32s   10.244.3.15   leaderboard-worker2   <none>           <none>
+pod/postgres-0                         1/1     Running   0          22m     10.244.1.5    leaderboard-worker    <none>           <none>
+pod/redis-5689f6f6d7-tmf65             1/1     Running   0          22m     10.244.1.4    leaderboard-worker    <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/kafka             ClusterIP   10.96.169.158   <none>        9092/TCP         22m   app.kubernetes.io/name=kafka
+service/leaderboard-api   NodePort    10.96.223.35    <none>        8080:30080/TCP   22m   app.kubernetes.io/name=leaderboard-api
+service/postgres          ClusterIP   10.96.130.226   <none>        5432/TCP         22m   app.kubernetes.io/name=postgres
+service/redis             ClusterIP   10.96.109.106   <none>        6379/TCP         22m   app.kubernetes.io/name=redis
+
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                            SELECTOR
+deployment.apps/leaderboard-api   6/6     6            6           22m   app          player-leaderboard-service:kind   app.kubernetes.io/name=leaderboard-api
+deployment.apps/redis             1/1     1            1           22m   redis        redis:7.4.12-alpine               app.kubernetes.io/name=redis
+
+NAME                                         DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                            SELECTOR
+replicaset.apps/leaderboard-api-5cc5c6cc5f   0         0         0       10m     app          player-leaderboard-service:kind   app.kubernetes.io/name=leaderboard-api,pod-template-hash=5cc5c6cc5f
+replicaset.apps/leaderboard-api-65d684996c   0         0         0       9m26s   app          player-leaderboard-service:kind   app.kubernetes.io/name=leaderboard-api,pod-template-hash=65d684996c
+replicaset.apps/leaderboard-api-664844d8bd   6         6         6       4m46s   app          player-leaderboard-service:kind   app.kubernetes.io/name=leaderboard-api,pod-template-hash=664844d8bd
+replicaset.apps/leaderboard-api-6775998676   0         0         0       22m     app          player-leaderboard-service:kind   app.kubernetes.io/name=leaderboard-api,pod-template-hash=6775998676
+replicaset.apps/leaderboard-api-6d77c859c6   0         0         0       21m     app          player-leaderboard-service:kind   app.kubernetes.io/name=leaderboard-api,pod-template-hash=6d77c859c6
+replicaset.apps/redis-5689f6f6d7             1         1         1       22m     redis        redis:7.4.12-alpine               app.kubernetes.io/name=redis,pod-template-hash=5689f6f6d7
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/kafka      1/1     22m   kafka        apache/kafka:3.9.2
+statefulset.apps/postgres   1/1     22m   postgres     postgres:16.15-alpine
+
+NAME                                                  REFERENCE                    TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/leaderboard-api   Deployment/leaderboard-api   cpu: 35%/70%   3         6         6          22m

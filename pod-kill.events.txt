@@ -1,0 +1,12 @@
+TIME                   REASON                  OBJECT                             MESSAGE
+2026-11-28T20:13:22Z   Scheduled                      leaderboard-api-6d77c859c6-wcvrb   Successfully assigned leaderboard/leaderboard-api-6d77c859c6-wcvrb to leaderboard-worker3
+2026-11-28T20:13:22Z   Started                        leaderboard-api-6d77c859c6-wcvrb   Started container wait-for-dependencies
+2026-11-28T20:13:22Z   Created                        leaderboard-api-6d77c859c6-wcvrb   Created container: wait-for-dependencies
+2026-11-28T20:13:22Z   Pulled                         leaderboard-api-6d77c859c6-wcvrb   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:13:22Z   Killing                        leaderboard-api-6d77c859c6-xcqbv   Stopping container app
+2026-11-28T20:13:22Z   SuccessfulCreate               leaderboard-api-6d77c859c6         Created pod: leaderboard-api-6d77c859c6-wcvrb
+2026-11-28T20:13:23Z   Created                        leaderboard-api-6d77c859c6-wcvrb   Created container: app
+2026-11-28T20:13:23Z   Pulled                         leaderboard-api-6d77c859c6-wcvrb   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:13:23Z   Started                        leaderboard-api-6d77c859c6-wcvrb   Started container app
+2026-11-28T20:13:24Z   FailedPreStopHook              leaderboard-api-6d77c859c6-xcqbv   PreStopHook failed
+2026-11-28T20:13:27Z   Unhealthy                      leaderboard-api-6d77c859c6-wcvrb   Startup probe failed: Get "http://10.244.2.5:8080/actuator/health/liveness": dial tcp 10.244.2.5:8080: connect: connection refused

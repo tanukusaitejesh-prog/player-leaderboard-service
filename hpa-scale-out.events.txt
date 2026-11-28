@@ -1,0 +1,20 @@
+TIME                   REASON                  OBJECT                             MESSAGE
+2026-11-28T20:25:54Z   Scheduled                      leaderboard-api-664844d8bd-bf2v9   Successfully assigned leaderboard/leaderboard-api-664844d8bd-bf2v9 to leaderboard-worker3
+2026-11-28T20:25:54Z   SuccessfulCreate               leaderboard-api-664844d8bd         Created pod: leaderboard-api-664844d8bd-bf2v9
+2026-11-28T20:25:54Z   Scheduled                      leaderboard-api-664844d8bd-xzgf4   Successfully assigned leaderboard/leaderboard-api-664844d8bd-xzgf4 to leaderboard-worker2
+2026-11-28T20:25:54Z   SuccessfulRescale              leaderboard-api                    New size: 6; reason: cpu resource utilization (percentage of request) above target
+2026-11-28T20:25:54Z   SuccessfulCreate               leaderboard-api-664844d8bd         Created pod: leaderboard-api-664844d8bd-xzgf4
+2026-11-28T20:25:55Z   Started                        leaderboard-api-664844d8bd-xzgf4   Started container wait-for-dependencies
+2026-11-28T20:25:55Z   Created                        leaderboard-api-664844d8bd-xzgf4   Created container: app
+2026-11-28T20:25:55Z   Pulled                         leaderboard-api-664844d8bd-bf2v9   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:25:55Z   Started                        leaderboard-api-664844d8bd-xzgf4   Started container app
+2026-11-28T20:25:55Z   Pulled                         leaderboard-api-664844d8bd-xzgf4   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:25:55Z   Started                        leaderboard-api-664844d8bd-bf2v9   Started container wait-for-dependencies
+2026-11-28T20:25:55Z   Pulled                         leaderboard-api-664844d8bd-xzgf4   Container image "busybox:1.37.0" already present on machine
+2026-11-28T20:25:55Z   Created                        leaderboard-api-664844d8bd-xzgf4   Created container: wait-for-dependencies
+2026-11-28T20:25:55Z   Created                        leaderboard-api-664844d8bd-bf2v9   Created container: wait-for-dependencies
+2026-11-28T20:25:56Z   Pulled                         leaderboard-api-664844d8bd-bf2v9   Container image "player-leaderboard-service:kind" already present on machine
+2026-11-28T20:25:56Z   Created                        leaderboard-api-664844d8bd-bf2v9   Created container: app
+2026-11-28T20:25:56Z   Started                        leaderboard-api-664844d8bd-bf2v9   Started container app
+2026-11-28T20:26:15Z   Unhealthy                      leaderboard-api-664844d8bd-bf2v9   Startup probe failed: Get "http://10.244.2.13:8080/actuator/health/liveness": dial tcp 10.244.2.13:8080: connect: connection refused
+2026-11-28T20:26:15Z   Unhealthy                      leaderboard-api-664844d8bd-xzgf4   Startup probe failed: Get "http://10.244.3.15:8080/actuator/health/liveness": dial tcp 10.244.3.15:8080: connect: connection refused

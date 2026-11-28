@@ -1,0 +1,5 @@
+commit 987c651baa98609dec5fbb696508c68bfa01e487
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       5.3Gi       295Mi       121Mi        10Gi        10Gi
+Server Version: v1.32.2

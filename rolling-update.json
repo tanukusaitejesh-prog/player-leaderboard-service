@@ -1,0 +1,18 @@
+{
+  "label": "rolling-update",
+  "targetRatePerSecond": 100,
+  "duration": "300s",
+  "requests": 30001,
+  "failed": 0,
+  "failedPercent": 0,
+  "connectionErrors": 0,
+  "serverErrors": 0,
+  "otherErrors": 0,
+  "droppedIterations": 0,
+  "latencyMs": {
+    "p50": 1.34,
+    "p95": 6.65,
+    "p99": 13.21,
+    "max": 1524.16
+  }
+}

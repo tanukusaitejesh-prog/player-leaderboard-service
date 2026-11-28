@@ -1,0 +1,18 @@
+{
+  "label": "pod-kill",
+  "targetRatePerSecond": 100,
+  "duration": "120s",
+  "requests": 12001,
+  "failed": 0,
+  "failedPercent": 0,
+  "connectionErrors": 0,
+  "serverErrors": 0,
+  "otherErrors": 0,
+  "droppedIterations": 0,
+  "latencyMs": {
+    "p50": 0.97,
+    "p95": 4.22,
+    "p99": 7.36,
+    "max": 440.77
+  }
+}
