@@ -16,5 +16,6 @@ done
 if [ -f "$dir/whole-run.json" ] && [ -f "$dir/bots-view.json" ]; then
   echo
   jq -r '"Whole run (matchmaker): \(.matchesCompleted) completed, \(.matchesInterrupted) interrupted, rating vs hidden skill r = \(.ratingSkillCorrelation // "n/a")"' "$dir/whole-run.json"
-  jq -r '"Whole run (bots): \(.completed) completed, \(.interrupted) interrupted, \(.matchTimeouts) timed out"' "$dir/bots-view.json"
+  # Bots count per player, and every 2v2 match has four of them.
+  jq -r '"Whole run (bots, per player): \(.completed) completed, \(.interrupted) interrupted (\(.interrupted / 4) matches x 4 players), \(.matchTimeouts) timed out"' "$dir/bots-view.json"
 fi

@@ -76,7 +76,28 @@ Interrupted matches are counted twice, independently: the matchmaker counts the 
 servers terminated mid-match, and the bots count the matches they were in. The rating system is
 checked by correlating final ratings with the bots' hidden skill.
 
-Results: see the latest run's summary and the `results/gameplay` branch.
+### Results
+
+First run, [workflow run 46157475470](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/runs/46157475470)
+(2026-11-28). 150 bots, rising to 300 for the scale-out, on a 4-vCPU GitHub runner:
+
+| Experiment | Matches completed | Interrupted | Queue wait p95 | Notes |
+|---|---:|---:|---:|---|
+| Warm-up | 96 | 0 | 5.7 s | |
+| Rollout, **MatchSafe** | 109 | **0** | 7.0 s | every server on the new build after 67 s |
+| Rollout, **Replace** (baseline) | 48 | **33** | 4.5 s | 16 s rollout, 33 of 81 ended matches (41%) were interrupted |
+| Node drain | 102 | **0** | 5.2 s | 31 matches running on the node; drain finished in 58 s |
+| Scale-out (players doubled) | 355 | 0 | 2.2 s | fleet grew from 43 to 82 servers, 0 failed matches |
+
+Whole run: 813 matches completed, 0 failed, queue wait p50 0.4 s and p95 4.0 s. Final ratings
+correlate with the bots' hidden skill at r = 0.68 (295 players with at least 5 matches).
+
+The two counts of interrupted matches agree. The matchmaker recorded 33. The bots recorded 132
+interrupted player-matches, which is 33 matches with 4 players each.
+
+The trade-off is visible: MatchSafe took 67 s to move every server to the new build, against
+16 s for Replace, because outdated servers keep running until their matches end. Players pay
+nothing for that; the old build simply lives a match longer.
 
 ## Limits
 
