@@ -8,6 +8,12 @@ spring:
     name: player-leaderboard-service
   lifecycle:
     timeout-per-shutdown-phase: ${SHUTDOWN_PHASE_TIMEOUT:20s}
+  task:
+    scheduling:
+      # The default is one thread, so a slow HTTP call in the match allocator would stall the
+      # outbox publisher and the matcher behind it.
+      pool:
+        size: 4
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/leaderboard}
     username: ${DB_USERNAME:leaderboard}
@@ -82,6 +88,23 @@ management:
 logging:
   pattern:
     correlation: "[%X{traceId:-},%X{spanId:-}] "
+
+matchmaking:
+  regions: ${MATCHMAKING_REGIONS:eu,na}
+  team-size: ${MATCHMAKING_TEAM_SIZE:2}
+  tick-ms: ${MATCHMAKING_TICK_MS:250}
+  window:
+    # Rating gap a ticket accepts: starts at base and widens per second waited, up to max.
+    base: ${MATCHMAKING_WINDOW_BASE:100}
+    widen-per-second: ${MATCHMAKING_WINDOW_WIDEN:25}
+    max: ${MATCHMAKING_WINDOW_MAX:600}
+  # Fleet operator's allocation API. Blank disables allocation (matches wait in ALLOCATING).
+  allocator-url: ${FLEET_ALLOCATOR_URL:}
+  fleet: ${FLEET_NAME:arena}
+  allocation:
+    poll-delay-ms: ${ALLOCATION_POLL_DELAY_MS:200}
+    batch-size: 10
+    max-attempts: 150
 
 outbox:
   poll-delay-ms: ${OUTBOX_POLL_DELAY_MS:200}

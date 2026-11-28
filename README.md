@@ -1,7 +1,19 @@
-# Player Session & Leaderboard Microservice
+# Gameplay Services: Matchmaking, Match-Safe Game-Server Fleet and Leaderboards
 
 [![CI](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/ci.yml/badge.svg)](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/ci.yml)
 [![CD](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/cd.yml/badge.svg)](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/cd.yml)
+[![Gameplay](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/gameplay.yml/badge.svg)](https://github.com/tanukusaitejesh-prog/player-leaderboard-service/actions/workflows/gameplay.yml)
+
+**Rolling out a new game-server build without kicking players out of their matches.** Live-service games run each match on a dedicated server, and a Kubernetes Deployment's rolling update or a node drain kills those servers mid-match. This repo has a Go Kubernetes operator that manages game-server fleets so that never happens, a Java matchmaker that forms skill-balanced 2v2 matches and allocates servers for them, and a CI pipeline that has bots play on a real cluster while it rolls out builds, drains nodes and doubles the player count, counting every interrupted match. The design, the races it handles and the experiments are in [docs/GAMEPLAY.md](docs/GAMEPLAY.md).
+
+| Part | Language | Path |
+|---|---|---|
+| Fleet operator: `Fleet` and `GameServer` CRDs, controllers, allocation API | Go (controller-runtime) | [fleet/](fleet) |
+| Game-server simulator and player bots | Go | [fleet/cmd](fleet/cmd) |
+| Matchmaking, Elo ratings, match results | Java (Spring Boot) | [src/main/java/dev/tejesh/leaderboard/matchmaking](src/main/java/dev/tejesh/leaderboard/matchmaking) |
+| Players, sessions, scores, leaderboards | Java (Spring Boot, Kafka, Redis) | described below |
+
+The rest of this README covers the original player and leaderboard service.
 
 A Java 25 / Spring Boot microservice for player sessions and a real-time leaderboard. PostgreSQL is the source of truth, score events reach Kafka through a transactional outbox, and an idempotent consumer maintains a Redis sorted-set read model, so reads never touch the database. It comes with Testcontainers integration tests, a coverage gate in CI, Prometheus metrics, a Grafana dashboard, OpenTelemetry traces in Jaeger, and k6 load tests.
 

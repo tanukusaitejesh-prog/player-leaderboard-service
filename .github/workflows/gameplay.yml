@@ -1,0 +1,174 @@
+# End-to-end test of the gameplay stack on a real Kubernetes cluster (kind, 4 nodes):
+# bots play 2v2 matches through the Java matchmaker while CI rolls out new game-server builds,
+# drains a node and doubles the player count. The headline number is interrupted matches.
+#
+# Gates: a MatchSafe rollout and a node drain must interrupt zero matches, and the run must
+# complete a meaningful number of matches. The Replace rollout is the baseline and is recorded only.
+name: Gameplay
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gameplay-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NS: leaderboard
+  OUT_DIR: results/gameplay
+
+jobs:
+  fleet-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: fleet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: fleet/go.mod
+          cache-dependency-path: fleet/go.sum
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - name: Unit tests (race detector)
+        run: go test -race -count=1 ./...
+      - name: Build all binaries
+        run: go build ./...
+
+  e2e:
+    needs: fleet-unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: player-leaderboard-service:kind
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Build fleet image (operator, game server, bots)
+        uses: docker/build-push-action@v6
+        with:
+          context: fleet
+          load: true
+          tags: fleet:kind
+          cache-from: type=gha,scope=fleet
+          cache-to: type=gha,mode=max,scope=fleet
+
+      - name: Create kind cluster (1 control plane, 3 workers)
+        uses: helm/kind-action@v1.12.0
+        with:
+          version: v0.27.0
+          cluster_name: gameplay
+          config: deploy/kind/cluster.yaml
+
+      - name: Install metrics-server (for the API's HPA)
+        run: |
+          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml
+          kubectl -n kube-system patch deployment metrics-server --type=json \
+            -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+
+      - name: Load images into the cluster
+        run: |
+          kind load docker-image player-leaderboard-service:kind --name gameplay
+          kind load docker-image fleet:kind --name gameplay
+
+      - name: Deploy
+        run: |
+          kubectl apply --server-side -f deploy/k8s/fleet/crds.yaml
+          kubectl wait --for condition=established --timeout=60s crd/fleets.games.tejesh.dev crd/gameservers.games.tejesh.dev
+          kubectl apply --server-side -k deploy/k8s/overlays/kind-gameplay
+          kubectl -n "$NS" rollout status statefulset/postgres --timeout=180s
+          kubectl -n "$NS" rollout status statefulset/kafka --timeout=180s
+          kubectl -n "$NS" rollout status deployment/redis --timeout=120s
+          kubectl -n "$NS" rollout status deployment/fleet-operator --timeout=120s
+          kubectl -n "$NS" rollout status deployment/leaderboard-api --timeout=480s
+
+      - name: Wait for the fleet to have Ready servers
+        run: |
+          for i in $(seq 1 60); do
+            ready=$(kubectl -n "$NS" get fleet arena -o jsonpath='{.status.readyReplicas}')
+            echo "ready servers: ${ready:-0}"
+            [ "${ready:-0}" -ge 10 ] && exit 0
+            sleep 5
+          done
+          kubectl -n "$NS" get fleet,gameservers,pods -o wide
+          exit 1
+
+      - name: Smoke test the API
+        run: SKIP_UP=1 BASE_URL=http://localhost:30080 ./scripts/smoke.sh
+
+      - name: Run experiments
+        run: scripts/gameplay/run-experiments.sh
+
+      - name: Summarize
+        if: always()
+        run: |
+          mkdir -p "$OUT_DIR"
+          kubectl -n "$NS" get fleet,gameservers -o wide > "$OUT_DIR/fleet-final.txt" 2>&1 || true
+          { echo "commit $GITHUB_SHA"; nproc; free -h | head -2; } > "$OUT_DIR/machine.txt"
+          if ls "$OUT_DIR"/*.json > /dev/null 2>&1; then
+            scripts/gameplay/summarize.sh "$OUT_DIR" | tee "$OUT_DIR/SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Diagnostics
+        if: always()
+        run: |
+          kubectl get nodes -o wide || true
+          kubectl -n "$NS" get fleet,gameservers,pods -o wide > "$OUT_DIR/cluster.txt" 2>&1 || true
+          kubectl -n "$NS" logs deployment/fleet-operator --tail=400 > "$OUT_DIR/operator.log" 2>&1 || true
+          for p in $(kubectl -n "$NS" get pod -l app.kubernetes.io/name=leaderboard-api -o name); do
+            echo "=== $p"; kubectl -n "$NS" logs "$p" --tail=150 || true
+          done > "$OUT_DIR/api.log" 2>&1
+          kubectl -n "$NS" get events --sort-by=.lastTimestamp > "$OUT_DIR/events.txt" 2>&1 || true
+          tail -40 "$OUT_DIR/operator.log" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-results
+          path: results/gameplay/
+
+      - name: Gate
+        run: |
+          fail=0
+          for e in rollout-matchsafe node-drain; do
+            n=$(jq .matchesInterrupted "$OUT_DIR/$e.json")
+            echo "$e: $n interrupted matches"
+            [ "$n" -eq 0 ] || { echo "::error::$e interrupted $n matches"; fail=1; }
+          done
+          completed=$(jq .matchesCompleted "$OUT_DIR/whole-run.json")
+          echo "whole run: $completed completed matches"
+          [ "$completed" -ge 100 ] || { echo "::error::only $completed matches completed"; fail=1; }
+          baseline=$(jq .matchesInterrupted "$OUT_DIR/rollout-replace.json")
+          [ "$baseline" -gt 0 ] || echo "::warning::the Replace baseline interrupted no matches"
+          exit $fail
+
+      - name: Publish raw results to the results/gameplay branch
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pub=$(mktemp -d)
+          cp -r "$OUT_DIR"/. "$pub"/
+          cd "$pub"
+          git init -q -b results/gameplay
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Gameplay experiment results (workflow run $GITHUB_RUN_ID)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD

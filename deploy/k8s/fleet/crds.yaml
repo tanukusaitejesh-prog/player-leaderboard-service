@@ -1,0 +1,105 @@
+# Custom resources for the game-server fleet (fleet/api/v1alpha1). Pod templates are stored as-is
+# (x-kubernetes-preserve-unknown-fields) and validated by the API server when the pod is created.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: gameservers.games.tejesh.dev
+spec:
+  group: games.tejesh.dev
+  scope: Namespaced
+  names:
+    kind: GameServer
+    listKind: GameServerList
+    plural: gameservers
+    singular: gameserver
+    shortNames: [gs]
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - { name: State, type: string, jsonPath: .status.state }
+        - { name: Address, type: string, jsonPath: .status.address }
+        - { name: Node, type: string, jsonPath: .status.nodeName }
+        - { name: Build, type: string, jsonPath: ".metadata.labels.games\\.tejesh\\.dev/template-hash" }
+        - { name: Match, type: string, jsonPath: .status.matchId, priority: 1 }
+        - { name: Age, type: date, jsonPath: .metadata.creationTimestamp }
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [port, template]
+              properties:
+                port: { type: integer, minimum: 1, maximum: 65535 }
+                template: { type: object, x-kubernetes-preserve-unknown-fields: true }
+            status:
+              type: object
+              properties:
+                state: { type: string, enum: [Creating, Ready, Allocated, Shutdown, Error] }
+                address: { type: string }
+                port: { type: integer }
+                nodeName: { type: string }
+                matchId: { type: string }
+                allocatedAt: { type: string, format: date-time }
+                reason: { type: string }
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: fleets.games.tejesh.dev
+spec:
+  group: games.tejesh.dev
+  scope: Namespaced
+  names:
+    kind: Fleet
+    listKind: FleetList
+    plural: fleets
+    singular: fleet
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - { name: Strategy, type: string, jsonPath: .spec.strategy }
+        - { name: Desired, type: integer, jsonPath: .status.desiredReplicas }
+        - { name: Ready, type: integer, jsonPath: .status.readyReplicas }
+        - { name: Allocated, type: integer, jsonPath: .status.allocatedReplicas }
+        - { name: Outdated, type: integer, jsonPath: .status.outdatedReplicas }
+        - { name: Age, type: date, jsonPath: .metadata.creationTimestamp }
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [template]
+              properties:
+                replicas: { type: integer, minimum: 0 }
+                strategy: { type: string, enum: [MatchSafe, Replace] }
+                maxSurge: { type: integer, minimum: 0 }
+                scaling:
+                  type: object
+                  required: [bufferSize, minReplicas, maxReplicas]
+                  properties:
+                    bufferSize: { type: integer, minimum: 0 }
+                    minReplicas: { type: integer, minimum: 0 }
+                    maxReplicas: { type: integer, minimum: 1 }
+                template: { type: object, x-kubernetes-preserve-unknown-fields: true }
+            status:
+              type: object
+              properties:
+                observedGeneration: { type: integer }
+                currentHash: { type: string }
+                desiredReplicas: { type: integer }
+                replicas: { type: integer }
+                readyReplicas: { type: integer }
+                allocatedReplicas: { type: integer }
+                outdatedReplicas: { type: integer }
