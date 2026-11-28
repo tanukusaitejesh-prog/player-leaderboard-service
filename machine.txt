@@ -1,0 +1,4 @@
+commit 987c651baa98609dec5fbb696508c68bfa01e487
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       4.8Gi       275Mi       157Mi        11Gi        10Gi

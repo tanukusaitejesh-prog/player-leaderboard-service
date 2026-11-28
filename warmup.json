@@ -1,0 +1,19 @@
+{
+  "experiment": "warmup",
+  "since": "2026-11-28T20:09:06Z",
+  "matchesCreated": 129,
+  "matchesActive": 32,
+  "matchesAllocating": 0,
+  "matchesCompleted": 97,
+  "matchesInterrupted": 0,
+  "matchesFailed": 0,
+  "ticketsSearching": 4,
+  "ticketsMatched": 516,
+  "waitP50Seconds": 0.258795,
+  "waitP95Seconds": 4.9115305,
+  "waitMaxSeconds": 32.697062,
+  "spreadAverage": 31.100135584697348,
+  "spreadP95": 73.14469283271667,
+  "ratedPlayers": 0,
+  "ratingSkillCorrelation": null
+}

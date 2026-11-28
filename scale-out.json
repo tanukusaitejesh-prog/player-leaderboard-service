@@ -1,0 +1,22 @@
+{
+  "experiment": "scale-out",
+  "since": "2026-11-28T20:18:41Z",
+  "botPods": 6,
+  "fleetReplicasStart": 43,
+  "fleetReplicasPeak": 82,
+  "matchesCreated": 388,
+  "matchesActive": 69,
+  "matchesAllocating": 0,
+  "matchesCompleted": 353,
+  "matchesInterrupted": 0,
+  "matchesFailed": 0,
+  "ticketsSearching": 1,
+  "ticketsMatched": 1552,
+  "waitP50Seconds": 0.3036725,
+  "waitP95Seconds": 2.1552521999999983,
+  "waitMaxSeconds": 8.112938,
+  "spreadAverage": 81.10553217059491,
+  "spreadP95": 167.67767829759788,
+  "ratedPlayers": 212,
+  "ratingSkillCorrelation": 0.6677738788501254
+}

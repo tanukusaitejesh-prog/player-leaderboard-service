@@ -1,0 +1,22 @@
+{
+  "experiment": "node-drain",
+  "since": "2026-11-28T20:16:25Z",
+  "node": "gameplay-worker3",
+  "allocatedOnNode": 24,
+  "drainSeconds": 61,
+  "matchesCreated": 103,
+  "matchesActive": 33,
+  "matchesAllocating": 0,
+  "matchesCompleted": 102,
+  "matchesInterrupted": 0,
+  "matchesFailed": 0,
+  "ticketsSearching": 4,
+  "ticketsMatched": 412,
+  "waitP50Seconds": 0.7146725,
+  "waitP95Seconds": 4.85669115,
+  "waitMaxSeconds": 8.680661,
+  "spreadAverage": 94.56740079445505,
+  "spreadP95": 156.06686484942898,
+  "ratedPlayers": 150,
+  "ratingSkillCorrelation": 0.7397148805956506
+}

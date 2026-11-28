@@ -1,0 +1,83 @@
+NAME                           STRATEGY    DESIRED   READY   ALLOCATED   OUTDATED   AGE
+fleet.games.tejesh.dev/arena   MatchSafe   79        7       71          0          15m
+
+NAME                                      STATE       ADDRESS        NODE               BUILD      MATCH                                  AGE
+gameserver.games.tejesh.dev/arena-25fvn   Ready       10.244.5.6     gameplay-worker3   fe0a6eb2                                          2s
+gameserver.games.tejesh.dev/arena-29q9p   Allocated   10.244.5.221   gameplay-worker3   fe0a6eb2   dc8a6105-4460-4d73-9da5-973743111341   24s
+gameserver.games.tejesh.dev/arena-42824   Allocated   10.244.5.187   gameplay-worker3   fe0a6eb2   55dc392f-bf49-4b67-9640-d9cfbd1e71ca   51s
+gameserver.games.tejesh.dev/arena-448wt   Ready       10.244.5.5     gameplay-worker3   fe0a6eb2                                          3s
+gameserver.games.tejesh.dev/arena-48scl   Creating                   gameplay-worker3   fe0a6eb2                                          1s
+gameserver.games.tejesh.dev/arena-56q4s   Allocated   10.244.5.240   gameplay-worker3   fe0a6eb2   1b331e50-9be4-4e5f-b466-f1feed596029   14s
+gameserver.games.tejesh.dev/arena-5s89t   Allocated   10.244.5.225   gameplay-worker3   fe0a6eb2   37c7a2a2-8e70-4a30-a3ea-5519932bc8e8   21s
+gameserver.games.tejesh.dev/arena-5xhzh   Allocated   10.244.5.239   gameplay-worker3   fe0a6eb2   d028abd7-ee6a-42db-b59a-84c3ca655f1b   15s
+gameserver.games.tejesh.dev/arena-6fsl6   Allocated   10.244.5.172   gameplay-worker3   fe0a6eb2   388378e5-35e1-423d-9769-fe8ec2cf78ca   61s
+gameserver.games.tejesh.dev/arena-6hlqt   Allocated   10.244.5.242   gameplay-worker3   fe0a6eb2   5fd8ef87-d5ef-4b81-94bd-e7096b4d2d16   12s
+gameserver.games.tejesh.dev/arena-6jt7w   Ready       10.244.5.253   gameplay-worker3   fe0a6eb2                                          7s
+gameserver.games.tejesh.dev/arena-74fqp   Allocated   10.244.5.202   gameplay-worker3   fe0a6eb2   9df433e9-0d10-494e-b6fe-066ab28e4e2b   39s
+gameserver.games.tejesh.dev/arena-7km5z   Allocated   10.244.5.216   gameplay-worker3   fe0a6eb2   6a112de4-d1c2-4e7d-ac34-4682c4f05bab   26s
+gameserver.games.tejesh.dev/arena-8mrh6   Allocated   10.244.5.180   gameplay-worker3   fe0a6eb2   57760cf3-2f90-4ff9-961d-5a5df3d3e393   54s
+gameserver.games.tejesh.dev/arena-97bnj   Allocated   10.244.5.186   gameplay-worker3   fe0a6eb2   93949365-b462-4b68-9140-2d4713797223   51s
+gameserver.games.tejesh.dev/arena-9rhln   Allocated   10.244.5.219   gameplay-worker3   fe0a6eb2   c4e9c25b-25c5-4313-814f-bb44445b8a2b   25s
+gameserver.games.tejesh.dev/arena-9sjcq   Allocated   10.244.5.232   gameplay-worker3   fe0a6eb2   de75011a-b0f4-414d-8a9a-eb3c0ad875cc   17s
+gameserver.games.tejesh.dev/arena-bc5cn   Allocated   10.244.5.243   gameplay-worker3   fe0a6eb2   09fb0598-0b7e-434e-b832-5d3fc0a9c2f8   11s
+gameserver.games.tejesh.dev/arena-bjsn9   Allocated   10.244.5.227   gameplay-worker3   fe0a6eb2   fae60d31-e217-417a-a201-bfe58ab53266   20s
+gameserver.games.tejesh.dev/arena-bmbfm   Allocated   10.244.5.230   gameplay-worker3   fe0a6eb2   0922486c-670b-4d82-937b-02c428fdcfd2   18s
+gameserver.games.tejesh.dev/arena-bt8nd   Allocated   10.244.5.229   gameplay-worker3   fe0a6eb2   853e7bd4-c31c-4068-9b33-8cc2bdaaa5ad   19s
+gameserver.games.tejesh.dev/arena-c7dpc   Ready       10.244.2.176   gameplay-worker2   fe0a6eb2                                          54s
+gameserver.games.tejesh.dev/arena-c8xdn   Allocated   10.244.5.213   gameplay-worker3   fe0a6eb2   28f0d1e9-8e48-4c67-9b5c-c97ba4837ea8   32s
+gameserver.games.tejesh.dev/arena-chgzs   Allocated   10.244.5.189   gameplay-worker3   fe0a6eb2   6c3953fb-b771-46e1-8cc9-1311584de043   50s
+gameserver.games.tejesh.dev/arena-chwqz   Allocated   10.244.5.215   gameplay-worker3   fe0a6eb2   d918eec0-9e37-4e0a-8440-761755f4ee96   28s
+gameserver.games.tejesh.dev/arena-clb72   Allocated   10.244.5.191   gameplay-worker3   fe0a6eb2   8a15b1c2-497a-4d9b-8324-2e2c465c56c5   49s
+gameserver.games.tejesh.dev/arena-cv46s   Ready       10.244.2.179   gameplay-worker2   fe0a6eb2                                          4s
+gameserver.games.tejesh.dev/arena-d8g7d   Ready       10.244.5.7     gameplay-worker3   fe0a6eb2                                          2s
+gameserver.games.tejesh.dev/arena-dkcwv   Allocated   10.244.5.226   gameplay-worker3   fe0a6eb2   777b4fd7-62ae-4401-bd66-bb19b1c99988   21s
+gameserver.games.tejesh.dev/arena-dsthv   Allocated   10.244.5.208   gameplay-worker3   fe0a6eb2   e1a4789a-8c04-46c4-ad5a-aef016be2bf7   36s
+gameserver.games.tejesh.dev/arena-dwxd5   Allocated   10.244.5.222   gameplay-worker3   fe0a6eb2   c2178d65-0560-40a0-a082-b33724b705b2   23s
+gameserver.games.tejesh.dev/arena-fdv7x   Allocated   10.244.5.241   gameplay-worker3   fe0a6eb2   a2218130-50d7-433e-a45c-147ed69f17f9   14s
+gameserver.games.tejesh.dev/arena-fml79   Allocated   10.244.5.4     gameplay-worker3   fe0a6eb2   52b49f5d-aeca-4f53-bf9f-8ad987409d9e   5s
+gameserver.games.tejesh.dev/arena-g2cqp   Allocated   10.244.5.251   gameplay-worker3   fe0a6eb2   ca2fbbec-7d97-4a56-b448-7553b8feebd9   8s
+gameserver.games.tejesh.dev/arena-g49n8   Allocated   10.244.5.196   gameplay-worker3   fe0a6eb2   3aa10162-97b2-430b-be28-716d342237ef   45s
+gameserver.games.tejesh.dev/arena-gt28g   Allocated   10.244.5.209   gameplay-worker3   fe0a6eb2   c110ac5c-0b60-4fd2-b365-3fda587caf8c   35s
+gameserver.games.tejesh.dev/arena-gtqjd   Allocated   10.244.5.181   gameplay-worker3   fe0a6eb2   a90e2269-5139-4c50-b90d-3247db66714d   54s
+gameserver.games.tejesh.dev/arena-h6gn8   Allocated   10.244.5.204   gameplay-worker3   fe0a6eb2   19142ce3-2cc0-4337-899a-92c7cd759e41   38s
+gameserver.games.tejesh.dev/arena-h6pf5   Allocated   10.244.5.224   gameplay-worker3   fe0a6eb2   6cd611db-a618-449d-a6a2-22e7bf6eda17   21s
+gameserver.games.tejesh.dev/arena-hlnd9   Allocated   10.244.5.246   gameplay-worker3   fe0a6eb2   48369025-7c14-4b7e-ad01-77db9c623416   9s
+gameserver.games.tejesh.dev/arena-jg7sk   Allocated   10.244.5.3     gameplay-worker3   fe0a6eb2   426ecc37-955c-4ad2-8cd1-09319a026f08   5s
+gameserver.games.tejesh.dev/arena-jn6q8   Allocated   10.244.5.233   gameplay-worker3   fe0a6eb2   9de94fb3-420f-433e-95e3-81d2a2acef73   17s
+gameserver.games.tejesh.dev/arena-k4x9p   Allocated   10.244.5.234   gameplay-worker3   fe0a6eb2   d1885ed0-a714-4879-ba73-6eaf89d69d24   16s
+gameserver.games.tejesh.dev/arena-krn4h   Allocated   10.244.5.231   gameplay-worker3   fe0a6eb2   71e5a1e8-2ca2-4b36-9478-ec9134b071e4   18s
+gameserver.games.tejesh.dev/arena-kvr92   Allocated   10.244.5.245   gameplay-worker3   fe0a6eb2   f0b8b9a1-817c-4f26-9430-83d75f323502   10s
+gameserver.games.tejesh.dev/arena-lv7d7   Allocated   10.244.5.214   gameplay-worker3   fe0a6eb2   a31ee74c-211f-4bcf-bcf7-9daa55a1a4af   29s
+gameserver.games.tejesh.dev/arena-m7v4z   Allocated   10.244.5.205   gameplay-worker3   fe0a6eb2   62795551-fc0a-4a68-8153-86d004fd0231   37s
+gameserver.games.tejesh.dev/arena-m87fr   Allocated   10.244.5.211   gameplay-worker3   fe0a6eb2   9da63fbd-514c-4dc7-9245-10cac039846f   34s
+gameserver.games.tejesh.dev/arena-mqszf   Allocated   10.244.5.252   gameplay-worker3   fe0a6eb2   495acfc6-9532-4c73-aa2e-9986efd4f485   7s
+gameserver.games.tejesh.dev/arena-nbn5q   Allocated   10.244.5.248   gameplay-worker3   fe0a6eb2   048162f0-fef5-45a8-866d-40fe2ff34ce4   9s
+gameserver.games.tejesh.dev/arena-q4l4t   Allocated   10.244.5.207   gameplay-worker3   fe0a6eb2   2fe506f3-64f5-4c35-8ce0-b3a5d9e4630f   36s
+gameserver.games.tejesh.dev/arena-q4wgp   Allocated   10.244.5.210   gameplay-worker3   fe0a6eb2   dcea634a-84af-49ec-ab0a-07416d711b21   35s
+gameserver.games.tejesh.dev/arena-q9978   Allocated   10.244.5.249   gameplay-worker3   fe0a6eb2   fcfa2b88-b3f0-4c04-a68a-60de5de9e335   9s
+gameserver.games.tejesh.dev/arena-qtfrw   Allocated   10.244.5.199   gameplay-worker3   fe0a6eb2   90949133-71b4-474e-bd86-fe78ea46214c   42s
+gameserver.games.tejesh.dev/arena-r684v   Allocated   10.244.5.2     gameplay-worker3   fe0a6eb2   9946f130-6775-445c-9518-e315b37c5024   6s
+gameserver.games.tejesh.dev/arena-r6mcv   Allocated   10.244.2.178   gameplay-worker2   fe0a6eb2   6fd7ed1a-cfef-4714-92a5-fcee40f6123a   14s
+gameserver.games.tejesh.dev/arena-rc7fh   Allocated   10.244.5.220   gameplay-worker3   fe0a6eb2   afda8db5-9c4d-4735-a41d-a56e3575a152   24s
+gameserver.games.tejesh.dev/arena-scnwj   Allocated   10.244.5.217   gameplay-worker3   fe0a6eb2   183cd042-76bc-4be7-a928-db29c42fc78f   26s
+gameserver.games.tejesh.dev/arena-sz7nf   Allocated   10.244.5.254   gameplay-worker3   fe0a6eb2   7719d819-85d9-4c17-9702-fa94f5cd4219   6s
+gameserver.games.tejesh.dev/arena-tdxt5   Allocated   10.244.5.238   gameplay-worker3   fe0a6eb2   8469b57c-1313-42c3-aefe-5520e4e03b0c   15s
+gameserver.games.tejesh.dev/arena-tf8nh   Allocated   10.244.5.223   gameplay-worker3   fe0a6eb2   5ac3686d-b576-499c-a45b-128d5982bccb   22s
+gameserver.games.tejesh.dev/arena-tk46v   Allocated   10.244.5.244   gameplay-worker3   fe0a6eb2   3a795cc9-00c8-43b7-b744-7105e7b7c0dd   11s
+gameserver.games.tejesh.dev/arena-tsr8w   Allocated   10.244.5.203   gameplay-worker3   fe0a6eb2   6caba54f-dd96-49df-8ea7-68158fd93aa8   38s
+gameserver.games.tejesh.dev/arena-tzwlk   Allocated   10.244.5.237   gameplay-worker3   fe0a6eb2   235a908a-4559-4d03-98f4-f71e808858d4   15s
+gameserver.games.tejesh.dev/arena-v7t95   Allocated   10.244.5.228   gameplay-worker3   fe0a6eb2   8ebf159e-5313-4cb6-9ed4-3d079fa4ef3e   20s
+gameserver.games.tejesh.dev/arena-v96pk   Allocated   10.244.5.235   gameplay-worker3   fe0a6eb2   ea82e993-8d82-4261-b3e5-68cbb2017c36   16s
+gameserver.games.tejesh.dev/arena-vkpt4   Ready       10.244.2.177   gameplay-worker2   fe0a6eb2                                          32s
+gameserver.games.tejesh.dev/arena-vm5wd   Allocated   10.244.5.236   gameplay-worker3   fe0a6eb2   8975ce01-18e8-407c-9744-c32d0c7f9d2f   16s
+gameserver.games.tejesh.dev/arena-w7m2h   Allocated   10.244.5.169   gameplay-worker3   fe0a6eb2   4ea07406-d811-4e5b-bba6-6a594aadf88b   64s
+gameserver.games.tejesh.dev/arena-w9r97   Allocated   10.244.5.174   gameplay-worker3   fe0a6eb2   47990ed4-3e87-46c7-a616-6e062bbb05dd   57s
+gameserver.games.tejesh.dev/arena-wcfzt   Allocated   10.244.2.175   gameplay-worker2   fe0a6eb2   35fdf658-7ca2-4511-b94b-97cc07de7830   63s
+gameserver.games.tejesh.dev/arena-wlcqw   Allocated   10.244.5.206   gameplay-worker3   fe0a6eb2   369b6bb8-f854-4882-ac3e-02cb2510602d   37s
+gameserver.games.tejesh.dev/arena-wllt9   Allocated   10.244.5.218   gameplay-worker3   fe0a6eb2   ccac0ac0-8a10-463a-9be3-7d9eb128c76a   26s
+gameserver.games.tejesh.dev/arena-xl9pp   Allocated   10.244.5.167   gameplay-worker3   fe0a6eb2   257ffea8-5edb-4759-b81d-f5f0f7cf190f   64s
+gameserver.games.tejesh.dev/arena-zd2rx   Allocated   10.244.5.250   gameplay-worker3   fe0a6eb2   70329030-69d8-44f9-a50c-a37b3e4caa86   8s
+gameserver.games.tejesh.dev/arena-znlt4   Allocated   10.244.5.212   gameplay-worker3   fe0a6eb2   b7d4fee7-52a7-46b2-8979-dc503c5e8f74   33s
+gameserver.games.tejesh.dev/arena-zqcbg   Allocated   10.244.5.190   gameplay-worker3   fe0a6eb2   47789ca0-0c9a-484d-a6e8-2c642e1fd0bc   49s
+gameserver.games.tejesh.dev/arena-ztvrq   Allocated   10.244.5.247   gameplay-worker3   fe0a6eb2   8b349d84-b739-414c-969b-dfd248840b78   9s
+gameserver.games.tejesh.dev/arena-zv782   Allocated   10.244.5.193   gameplay-worker3   fe0a6eb2   9e6594e7-6968-4e49-9c5f-797cc7a061c4   47s

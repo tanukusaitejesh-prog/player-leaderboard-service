@@ -1,0 +1,250 @@
+node/gameplay-worker3 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-494x9, kube-system/kube-proxy-lctz2
+evicting pod leaderboard/leaderboard-api-6775998676-t8lnz
+evicting pod leaderboard/arena-kcs9d
+evicting pod kube-system/metrics-server-8467fcc7b7-tlq2q
+evicting pod leaderboard/arena-2rzxn
+evicting pod leaderboard/arena-2zpnk
+evicting pod leaderboard/arena-5sx4b
+evicting pod leaderboard/arena-77txc
+evicting pod leaderboard/arena-7ddcp
+evicting pod leaderboard/arena-8gbpr
+evicting pod leaderboard/arena-96znc
+evicting pod leaderboard/arena-dcnpz
+evicting pod leaderboard/arena-djnb4
+evicting pod leaderboard/arena-frdzj
+evicting pod leaderboard/arena-fzb4w
+evicting pod leaderboard/arena-hdkqd
+evicting pod leaderboard/arena-k2tcg
+evicting pod leaderboard/arena-rr54v
+evicting pod leaderboard/arena-m282p
+evicting pod leaderboard/arena-n2khq
+evicting pod leaderboard/arena-nfwrw
+evicting pod leaderboard/arena-ppnsg
+evicting pod leaderboard/arena-rlm4f
+evicting pod leaderboard/arena-rpmjx
+evicting pod leaderboard/arena-whtc9
+evicting pod leaderboard/arena-t7kdz
+evicting pod leaderboard/arena-twjmv
+evicting pod leaderboard/arena-w92w5
+evicting pod leaderboard/arena-xpmts
+evicting pod leaderboard/arena-xddbf
+evicting pod leaderboard/arena-z2zql
+error when evicting pods/"arena-5sx4b" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-kcs9d" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-96znc" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-2rzxn" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-2zpnk" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-8gbpr" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-7ddcp" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-djnb4" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-fzb4w" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-hdkqd" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1128 20:16:26.728474  110117 request.go:700] Waited for 1.199625141s due to client-side throttling, not priority and fairness, request: POST:https://127.0.0.1:45451/api/v1/namespaces/leaderboard/pods/arena-k2tcg/eviction
+error when evicting pods/"arena-m282p" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-nfwrw" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/arena-77txc evicted
+pod/arena-rr54v evicted
+error when evicting pods/"arena-rpmjx" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-whtc9" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/metrics-server-8467fcc7b7-tlq2q evicted
+error when evicting pods/"arena-twjmv" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-xpmts" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-xddbf" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-5sx4b
+evicting pod leaderboard/arena-kcs9d
+error when evicting pods/"arena-5sx4b" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-kcs9d" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-2rzxn
+evicting pod leaderboard/arena-7ddcp
+evicting pod leaderboard/arena-8gbpr
+evicting pod leaderboard/arena-2zpnk
+evicting pod leaderboard/arena-96znc
+error when evicting pods/"arena-2rzxn" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-7ddcp" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-2zpnk" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-96znc" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-djnb4
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-djnb4" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-fzb4w
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-hdkqd
+error when evicting pods/"arena-hdkqd" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-m282p
+error when evicting pods/"arena-m282p" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-n2khq
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-nfwrw
+error when evicting pods/"arena-nfwrw" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-rpmjx
+evicting pod leaderboard/arena-whtc9
+error when evicting pods/"arena-whtc9" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-twjmv
+error when evicting pods/"arena-twjmv" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-w92w5
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xpmts
+error when evicting pods/"arena-xpmts" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xddbf
+error when evicting pods/"arena-xddbf" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-5sx4b
+evicting pod leaderboard/arena-kcs9d
+error when evicting pods/"arena-5sx4b" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-kcs9d" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-2rzxn
+evicting pod leaderboard/arena-7ddcp
+evicting pod leaderboard/arena-2zpnk
+error when evicting pods/"arena-7ddcp" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-2zpnk" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-96znc
+error when evicting pods/"arena-96znc" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-djnb4
+error when evicting pods/"arena-djnb4" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-hdkqd
+error when evicting pods/"arena-hdkqd" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-m282p
+error when evicting pods/"arena-m282p" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-n2khq
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-nfwrw
+error when evicting pods/"arena-nfwrw" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/leaderboard-api-6775998676-t8lnz evicted
+evicting pod leaderboard/arena-whtc9
+error when evicting pods/"arena-whtc9" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-twjmv
+error when evicting pods/"arena-twjmv" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-w92w5
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xpmts
+error when evicting pods/"arena-xpmts" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xddbf
+evicting pod leaderboard/arena-kcs9d
+evicting pod leaderboard/arena-5sx4b
+error when evicting pods/"arena-kcs9d" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"arena-5sx4b" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-2zpnk
+evicting pod leaderboard/arena-7ddcp
+error when evicting pods/"arena-7ddcp" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-96znc
+error when evicting pods/"arena-96znc" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-djnb4
+error when evicting pods/"arena-djnb4" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-hdkqd
+error when evicting pods/"arena-hdkqd" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-m282p
+error when evicting pods/"arena-m282p" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-n2khq
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-nfwrw
+error when evicting pods/"arena-nfwrw" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-whtc9
+error when evicting pods/"arena-whtc9" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-twjmv
+evicting pod leaderboard/arena-w92w5
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xpmts
+error when evicting pods/"arena-xpmts" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-kcs9d
+evicting pod leaderboard/arena-5sx4b
+error when evicting pods/"arena-5sx4b" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-7ddcp
+error when evicting pods/"arena-7ddcp" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-96znc
+error when evicting pods/"arena-96znc" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-djnb4
+error when evicting pods/"arena-djnb4" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-hdkqd
+evicting pod leaderboard/arena-m282p
+evicting pod leaderboard/arena-n2khq
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-nfwrw
+error when evicting pods/"arena-nfwrw" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-whtc9
+error when evicting pods/"arena-whtc9" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-w92w5
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xpmts
+error when evicting pods/"arena-xpmts" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-5sx4b
+error when evicting pods/"arena-5sx4b" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-7ddcp
+error when evicting pods/"arena-7ddcp" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-96znc
+error when evicting pods/"arena-96znc" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-djnb4
+error when evicting pods/"arena-djnb4" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-n2khq
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-nfwrw
+evicting pod leaderboard/arena-whtc9
+error when evicting pods/"arena-whtc9" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-w92w5
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xpmts
+error when evicting pods/"arena-xpmts" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-5sx4b
+evicting pod leaderboard/arena-7ddcp
+evicting pod leaderboard/arena-96znc
+error when evicting pods/"arena-96znc" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-djnb4
+error when evicting pods/"arena-djnb4" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-n2khq
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-whtc9
+evicting pod leaderboard/arena-w92w5
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-xpmts
+evicting pod leaderboard/arena-96znc
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-djnb4
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-n2khq
+error when evicting pods/"arena-n2khq" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-w92w5
+error when evicting pods/"arena-w92w5" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-n2khq
+evicting pod leaderboard/arena-w92w5
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+error when evicting pods/"arena-frdzj" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-frdzj
+evicting pod leaderboard/arena-dcnpz
+error when evicting pods/"arena-dcnpz" -n "leaderboard" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod leaderboard/arena-dcnpz
+node/gameplay-worker3 drained

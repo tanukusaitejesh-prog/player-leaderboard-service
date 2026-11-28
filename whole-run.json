@@ -1,0 +1,18 @@
+{
+  "experiment": "whole-run",
+  "matchesCreated": 907,
+  "matchesActive": 68,
+  "matchesAllocating": 0,
+  "matchesCompleted": 805,
+  "matchesInterrupted": 34,
+  "matchesFailed": 0,
+  "ticketsSearching": 6,
+  "ticketsMatched": 3628,
+  "waitP50Seconds": 0.356494,
+  "waitP95Seconds": 4.149862899999993,
+  "waitMaxSeconds": 32.697062,
+  "spreadAverage": 75.87678935826769,
+  "spreadP95": 156.99676761273145,
+  "ratedPlayers": 293,
+  "ratingSkillCorrelation": 0.6469438236576772
+}

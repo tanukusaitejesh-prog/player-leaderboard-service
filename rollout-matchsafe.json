@@ -1,0 +1,21 @@
+{
+  "experiment": "rollout-matchsafe",
+  "since": "2026-11-28T20:11:36Z",
+  "strategy": "MatchSafe",
+  "rolloutSeconds": 61,
+  "matchesCreated": 101,
+  "matchesActive": 34,
+  "matchesAllocating": 0,
+  "matchesCompleted": 100,
+  "matchesInterrupted": 0,
+  "matchesFailed": 0,
+  "ticketsSearching": 5,
+  "ticketsMatched": 404,
+  "waitP50Seconds": 0.5215635,
+  "waitP95Seconds": 6.50563104999999,
+  "waitMaxSeconds": 11.114886,
+  "spreadAverage": 72.21932857446545,
+  "spreadP95": 125.09086757148657,
+  "ratedPlayers": 140,
+  "ratingSkillCorrelation": 0.5432727583594429
+}
