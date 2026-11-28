@@ -1,0 +1,140 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leaderboard-api
+  labels:
+    app.kubernetes.io/name: leaderboard-api
+spec:
+  # No `replicas` here: the HPA owns that field (minReplicas: 3). Setting it in the manifest makes
+  # every later `kubectl apply --server-side` conflict with the autoscaler, or, with a plain
+  # apply, silently scale the Deployment back to 3 in the middle of a traffic spike.
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # Never go below the desired count during a rollout: add one new pod, wait until it is
+      # ready, then retire one old pod.
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: leaderboard-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: leaderboard-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /actuator/prometheus
+        prometheus.io/port: "8080"
+    spec:
+      # Kubernetes otherwise injects REDIS_PORT=tcp://10.96.x.x:6379 (and KAFKA_PORT, ...) for every
+      # Service in the namespace, which overrides ${REDIS_PORT:6379} in application.yml.
+      enableServiceLinks: false
+      # preStop (10 s) + graceful drain (20 s) + headroom.
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: leaderboard-api
+      initContainers:
+        # Flyway and the Kafka topic admin run at startup, so wait until the dependencies accept
+        # connections instead of crash-looping through them.
+        - name: wait-for-dependencies
+          image: busybox:1.37.0
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z -w 2 postgres 5432 && nc -z -w 2 redis 6379 && nc -z -w 2 kafka 9092; do
+                echo "waiting for postgres, redis and kafka"; sleep 2
+              done
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 32Mi
+      containers:
+        - name: app
+          image: player-leaderboard-service
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: leaderboard-config
+          env:
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: leaderboard-db
+                  key: POSTGRES_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: leaderboard-db
+                  key: POSTGRES_PASSWORD
+          resources:
+            # No CPU limit on purpose: CFS throttling of a JVM shows up as p99 spikes. The request
+            # is what the scheduler and the HPA use.
+            requests:
+              cpu: 250m
+              memory: 640Mi
+            limits:
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            # Spring's readiness group holds only the application's own readiness state, so a
+            # Redis or Kafka blip does not pull every pod out of the Service at once.
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              # Endpoint removal propagates to kube-proxy asynchronously. Keep serving for 10 s
+              # so traffic stops arriving before Spring starts its graceful shutdown.
+              exec:
+                command: ["sleep", "10"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi

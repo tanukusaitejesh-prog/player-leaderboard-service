@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: leaderboard
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: player-leaderboard
+    includeSelectors: false
+
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - redis.yaml
+  - kafka.yaml
+  - app-configmap.yaml
+  - app-deployment.yaml
+  - app-service.yaml
+  - app-pdb.yaml
+  - app-hpa.yaml

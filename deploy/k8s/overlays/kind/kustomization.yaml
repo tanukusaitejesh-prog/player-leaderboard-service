@@ -1,0 +1,59 @@
+# Local and CI cluster (kind, deploy/kind/cluster.yaml). The API is reachable on
+# http://localhost:30080 through a NodePort that kind maps to the host.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# Built locally and side-loaded with `kind load docker-image`, so nothing is pulled.
+images:
+  - name: player-leaderboard-service
+    newTag: kind
+
+# Development credentials only. A real environment would source these from a secret manager
+# (External Secrets, Sealed Secrets, or the cloud provider's store), never from git.
+secretGenerator:
+  - name: leaderboard-db
+    namespace: leaderboard
+    literals:
+      - POSTGRES_DB=leaderboard
+      - POSTGRES_USER=leaderboard
+      - POSTGRES_PASSWORD=dev-only-not-a-secret
+
+patches:
+  - target:
+      kind: Service
+      name: leaderboard-api
+    patch: |-
+      - op: add
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30080
+  # Stateful dependencies live on one labelled node, so the API nodes can be drained in
+  # experiments without taking the database with them.
+  - target:
+      kind: StatefulSet
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          leaderboard.dev/tier: data
+  - target:
+      kind: Deployment
+      name: redis
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          leaderboard.dev/tier: data
+  - target:
+      kind: Deployment
+      name: leaderboard-api
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          leaderboard.dev/tier: app

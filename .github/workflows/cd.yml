@@ -1,0 +1,172 @@
+# Builds the image, deploys it to a real multi-node Kubernetes cluster (kind) on the runner,
+# smoke tests it, and then disrupts the cluster under constant k6 traffic:
+#   rolling update, forced pod kill, node drain, a rolling update with the shutdown hardening
+#   removed (for comparison), and an HPA scale-out.
+# The hardened rolling update and the node drain are gates: a single failed request fails the run.
+# On main, the image is pushed to GHCR and the raw results go to the results/k8s branch.
+name: CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: player-leaderboard-service:kind
+  CLUSTER: leaderboard
+  NS: leaderboard
+  OUT_DIR: results/k8s
+
+jobs:
+  deploy-and-disrupt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifests
+        run: |
+          for overlay in kind kind-naive; do
+            kubectl kustomize "deploy/k8s/overlays/$overlay" > "/tmp/$overlay.yaml"
+            echo "$overlay: $(grep -c '^kind:' "/tmp/$overlay.yaml") objects"
+          done
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Create kind cluster (1 control plane, 3 workers)
+        uses: helm/kind-action@v1.12.0
+        with:
+          version: v0.27.0
+          cluster_name: ${{ env.CLUSTER }}
+          config: deploy/kind/cluster.yaml
+
+      - name: Install metrics-server (for the HPA)
+        run: |
+          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml
+          kubectl -n kube-system patch deployment metrics-server --type=json \
+            -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+
+      - name: Load image into the cluster
+        run: kind load docker-image "$IMAGE" --name "$CLUSTER"
+
+      - name: Deploy
+        run: |
+          kubectl apply --server-side -k deploy/k8s/overlays/kind
+          kubectl -n "$NS" rollout status statefulset/postgres --timeout=180s
+          kubectl -n "$NS" rollout status statefulset/kafka --timeout=180s
+          kubectl -n "$NS" rollout status deployment/redis --timeout=120s
+          kubectl -n "$NS" rollout status deployment/leaderboard-api --timeout=480s
+          kubectl -n kube-system rollout status deployment/metrics-server --timeout=180s
+          kubectl -n "$NS" get pods -o wide
+
+      - name: Smoke test through the NodePort
+        run: SKIP_UP=1 BASE_URL=http://localhost:30080 ./scripts/smoke.sh
+
+      - name: "Experiment: rolling update under load"
+        run: |
+          scripts/k8s/experiment.sh rolling-update 100 300s 20 \
+            "kubectl -n $NS rollout restart deployment/leaderboard-api && kubectl -n $NS rollout status deployment/leaderboard-api --timeout=270s"
+
+      - name: "Experiment: force-kill one pod under load"
+        run: |
+          scripts/k8s/experiment.sh pod-kill 100 120s 20 \
+            "kubectl -n $NS delete \$(kubectl -n $NS get pod -l app.kubernetes.io/name=leaderboard-api -o name | head -1) --grace-period=0 --force && kubectl -n $NS rollout status deployment/leaderboard-api --timeout=90s"
+
+      - name: "Experiment: drain a node under load"
+        run: |
+          node=$(kubectl -n "$NS" get pod -l app.kubernetes.io/name=leaderboard-api -o jsonpath='{.items[0].spec.nodeName}')
+          echo "draining $node"
+          scripts/k8s/experiment.sh node-drain 100 240s 20 \
+            "kubectl drain $node --ignore-daemonsets --delete-emptydir-data --timeout=200s && kubectl -n $NS rollout status deployment/leaderboard-api --timeout=200s"
+          kubectl uncordon "$node"
+
+      - name: "Comparison: rolling update without the shutdown hardening"
+        run: |
+          kubectl apply --server-side -k deploy/k8s/overlays/kind-naive
+          kubectl -n "$NS" rollout status deployment/leaderboard-api --timeout=480s
+          scripts/k8s/experiment.sh rolling-update-naive 100 300s 20 \
+            "kubectl -n $NS rollout restart deployment/leaderboard-api && kubectl -n $NS rollout status deployment/leaderboard-api --timeout=270s"
+          kubectl apply --server-side -k deploy/k8s/overlays/kind
+          kubectl -n "$NS" rollout status deployment/leaderboard-api --timeout=480s
+
+      - name: "Experiment: HPA scale-out"
+        run: |
+          scripts/k8s/experiment.sh hpa-scale-out 400 240s 5 "scripts/k8s/watch-hpa.sh 225"
+
+      - name: Summarize
+        if: always()
+        run: |
+          mkdir -p "$OUT_DIR"
+          kubectl -n "$NS" get all -o wide > "$OUT_DIR/cluster-final.txt" 2>&1 || true
+          { echo "commit $GITHUB_SHA"; nproc; free -h | head -2; kubectl version 2>/dev/null | tail -1; } > "$OUT_DIR/machine.txt" || true
+          if ls "$OUT_DIR"/*.json > /dev/null 2>&1; then
+            scripts/k8s/summarize.sh "$OUT_DIR" | tee "$OUT_DIR/SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl get nodes -o wide || true
+          kubectl -n "$NS" get all -o wide || true
+          kubectl -n "$NS" describe pods > "$OUT_DIR/describe-pods.txt" 2>&1 || true
+          for p in $(kubectl -n "$NS" get pod -o name); do
+            echo "=== $p"; kubectl -n "$NS" logs "$p" --all-containers --tail=150 || true
+            kubectl -n "$NS" logs "$p" --all-containers --previous --tail=80 2>/dev/null || true
+          done > "$OUT_DIR/pod-logs.txt" 2>&1
+          kubectl -n "$NS" get events --sort-by=.lastTimestamp | tail -60 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k8s-results
+          path: results/k8s/
+
+      - name: Gate on zero-downtime experiments
+        run: |
+          for e in rolling-update node-drain; do
+            failed=$(jq .failed "$OUT_DIR/$e.json")
+            echo "$e: $failed failed requests"
+            [ "$failed" -eq 0 ] || { echo "::error::$e dropped $failed requests"; exit 1; }
+          done
+
+      - name: Push image to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker tag "$IMAGE" "$repo:${GITHUB_SHA::12}"
+          docker tag "$IMAGE" "$repo:latest"
+          docker push "$repo:${GITHUB_SHA::12}"
+          docker push "$repo:latest"
+
+      - name: Publish raw results to the results/k8s branch
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pub=$(mktemp -d)
+          cp -r "$OUT_DIR"/. "$pub"/
+          cd "$pub"
+          git init -q -b results/k8s
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Kubernetes experiment results (workflow run $GITHUB_RUN_ID)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD
