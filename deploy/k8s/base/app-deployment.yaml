@@ -5,7 +5,9 @@ metadata:
   labels:
     app.kubernetes.io/name: leaderboard-api
 spec:
-  replicas: 3
+  # No `replicas` here: the HPA owns that field (minReplicas: 3). Setting it in the manifest makes
+  # every later `kubectl apply --server-side` conflict with the autoscaler, or, with a plain
+  # apply, silently scale the Deployment back to 3 in the middle of a traffic spike.
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate
